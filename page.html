@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saturday 5 December 2026 — The World in One Day</title>
+<style>
+  @font-face { font-family: "Gloock"; src: url("fonts/Gloock-Regular.ttf"); }
+  @font-face { font-family: "Lora"; src: url("fonts/Lora-Regular.ttf"); }
+  @font-face { font-family: "Lora"; src: url("fonts/Lora-Bold.ttf"); font-weight: bold; }
+  @font-face { font-family: "Lora"; src: url("fonts/Lora-Italic.ttf"); font-style: italic; }
+  @font-face { font-family: "InstrumentSans"; src: url("fonts/InstrumentSans-Regular.ttf"); }
+  @font-face { font-family: "InstrumentSans"; src: url("fonts/InstrumentSans-Bold.ttf"); font-weight: bold; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e9e2d0; }
+  .page {
+    width: 1024px; height: 1024px; padding: 10px;
+    background: #f6f0e2; color: #1c1c1c;
+    font-family: "InstrumentSans", sans-serif;
+    display: flex; flex-direction: column; gap: 3px; overflow: hidden;
+  }
+  /* ---------- masthead ---------- */
+  .masthead {
+    background: #14213d; color: #f6f0e2; height: 68px; flex: none;
+    padding: 7px 14px 5px; position: relative;
+  }
+  .mast-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .mast-name { font-size: 12px; font-weight: bold; letter-spacing: 3.5px; }
+  .mast-count { font-size: 10px; letter-spacing: 1.6px; color: #d8cfae; }
+  .mast-date { font-family: "Gloock", serif; font-size: 36px; line-height: 1.1; margin-top: 1px; }
+  .mast-rule { position: absolute; left: 14px; right: 14px; bottom: 6px; border-top: 1px solid #b3232a; }
+  /* ---------- strap ---------- */
+  .strap {
+    background: #b3232a; color: #fff; height: 22px; flex: none;
+    font-size: 12px; font-weight: bold; letter-spacing: .3px;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+  }
+  .strap span.sep { opacity: .65; font-weight: normal; }
+  /* ---------- numbers strip ---------- */
+  .numbers {
+    height: 44px; flex: none; border: 1.5px solid #14213d; background: #fbf7ec;
+    display: flex; align-items: stretch;
+  }
+  .numbers .ntitle {
+    background: #14213d; color: #f6f0e2; font-size: 9.5px; font-weight: bold;
+    letter-spacing: 1.2px; writing-mode: vertical-rl; transform: rotate(180deg);
+    display: flex; align-items: center; justify-content: center; padding: 2px 0; width: 22px; flex: none;
+  }
+  .numbers .nrow { display: flex; flex: 1; }
+  .numbers .ncell { flex: 1; text-align: center; padding: 4px 2px 2px; border-left: 1px solid #d9d0b8; }
+  .numbers .ncell:first-child { border-left: none; }
+  .numbers .nbig { font-family: "Lora", serif; font-weight: bold; font-size: 18px; line-height: 1.0; color: #14213d; }
+  .numbers .nbig.red { color: #b3232a; }
+  .numbers .nlab { font-size: 7.6px; letter-spacing: .2px; color: #444; margin-top: 1px; line-height: 1.12; }
+  /* ---------- heroes ---------- */
+  .heroes { display: flex; gap: 7px; height: 238px; flex: none; }
+  .hero {
+    flex: 1; background: #fbf7ec; border: 1.5px solid #14213d;
+    padding: 6px 8px 5px; display: flex; flex-direction: column; position: relative;
+  }
+  .hero svg.scene { width: 100%; height: 50px; display: block; flex: none; }
+  .num {
+    position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%;
+    background: #b3232a; color: #fff; font-weight: bold; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .kicker { font-size: 9.5px; font-weight: bold; letter-spacing: 1.6px; color: #b3232a; margin-top: 5px; }
+  .hero h2 { font-family: "Lora", serif; font-weight: bold; font-size: 17.5px; line-height: 1.14; margin-top: 2px; }
+  .hero .sum { font-size: 10.2px; line-height: 1.28; margin-top: 3px; color: #262626; }
+  .hero .why { font-size: 9.8px; line-height: 1.27; margin-top: 3px; color: #14213d; }
+  .hero .why b { letter-spacing: .6px; }
+  .meta { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 4px; border-top: 1px solid #ddd2b8; }
+  .src { font-size: 8.5px; letter-spacing: .5px; color: #555; font-weight: bold; }
+  .chip { font-size: 8px; font-weight: bold; letter-spacing: .8px; padding: 1px 5px; border-radius: 2px; color: #fff; background: #14213d; }
+  .chip.claim { background: #b3232a; }
+  .chip.today { background: #8a6d1f; }
+  .chip.date { background: #6b6b6b; }
+  /* ---------- timeline ---------- */
+  .timeline {
+    height: 28px; flex: none; border: 1.5px solid #14213d; background: #fbf7ec;
+    display: flex; align-items: stretch;
+  }
+  .timeline .ttitle {
+    background: #14213d; color: #f6f0e2; font-size: 9px; font-weight: bold; letter-spacing: 1px;
+    display: flex; align-items: center; justify-content: center; padding: 0 6px; flex: none;
+  }
+  .timeline .trow { display: flex; flex: 1; align-items: center; }
+  .timeline .tcell { flex: 1; text-align: center; padding: 1px 1px; border-left: 1px solid #d9d0b8; }
+  .timeline .tcell:first-child { border-left: none; }
+  .timeline .tt { font-weight: bold; font-size: 10px; color: #b3232a; }
+  .timeline .tl { font-size: 8px; color: #333; line-height: 1.15; }
+  /* ---------- cards ---------- */
+  .cards { display: flex; gap: 6px; height: 128px; flex: none; }
+  .card {
+    flex: 1; background: #fbf7ec; border: 1.2px solid #14213d;
+    padding: 5px 6px 4px; display: flex; flex-direction: column; position: relative;
+  }
+  .card .num { width: 16px; height: 16px; font-size: 10px; top: 3px; left: 3px; }
+  .card svg.scene { width: 100%; height: 25px; display: block; flex: none; }
+  .card .kicker { font-size: 8px; margin-top: 3px; letter-spacing: 1.1px; }
+  .card h3 { font-family: "Lora", serif; font-weight: bold; font-size: 11.5px; line-height: 1.15; margin-top: 1px; }
+  .card .sum { font-size: 8.8px; line-height: 1.23; margin-top: 2px; color: #2b2b2b; }
+  .card .meta { padding-top: 3px; }
+  .card .src { font-size: 7.5px; }
+  .card .chip { font-size: 7px; padding: 1px 4px; }
+  .chips { display: flex; gap: 3px; }
+  /* ---------- map + briefs ---------- */
+  .mapbriefs { display: flex; gap: 7px; height: 248px; flex: none; }
+  .mapbox { width: 280px; flex: none; border: 1.5px solid #14213d; background: #fbf7ec; padding: 5px 6px; display: flex; flex-direction: column; }
+  .mapbox .mtitle { font-size: 9.5px; font-weight: bold; letter-spacing: 1.6px; color: #14213d; }
+  .mapbox svg { flex: 1; width: 100%; }
+  .briefs { flex: 1; border: 1.5px solid #14213d; background: #fbf7ec; padding: 5px 8px; }
+  .briefs .btitle { font-size: 9.5px; font-weight: bold; letter-spacing: 1.6px; color: #14213d; border-bottom: 1px solid #ddd2b8; padding-bottom: 2px; }
+  .briefs .bcols { display: flex; gap: 10px; margin-top: 3px; }
+  .briefs .bcol { flex: 1; }
+  .brief { font-size: 9.1px; line-height: 1.23; padding: 1.5px 0; border-bottom: 1px dotted #ddd2b8; }
+  .brief:last-child { border-bottom: none; }
+  .brief .bn { font-weight: bold; color: #b3232a; }
+  .brief .bk { font-weight: bold; letter-spacing: .4px; font-size: 8.5px; color: #14213d; }
+  .brief .blab { font-size: 7.5px; font-weight: bold; color: #8a6d1f; letter-spacing: .5px; }
+  /* ---------- date check ---------- */
+  .datecheck {
+    border: 2px solid #b3232a; background: #fdf3ec; padding: 4px 8px; flex: none;
+  }
+  .datecheck .dtitle { font-size: 10px; font-weight: bold; letter-spacing: 1.6px; color: #b3232a; }
+  .datecheck .dcols { display: flex; gap: 12px; margin-top: 2px; }
+  .datecheck .dcol { flex: 1; font-size: 8.7px; line-height: 1.27; color: #333; }
+  .datecheck .dcol b { color: #b3232a; }
+  /* ---------- footer ---------- */
+  .footer {
+    background: #14213d; color: #e8e0c8; flex: none; padding: 4px 10px;
+    font-size: 8.3px; line-height: 1.3; text-align: center;
+  }
+  .footer b { color: #fff; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="mast-top">
+      <div class="mast-name">THE WORLD IN ONE DAY</div>
+      <div class="mast-count">31 SOURCED STORIES · 11 REGIONS · DATE-CHECKED</div>
+    </div>
+    <div class="mast-date">Saturday 5 December 2026</div>
+    <div class="mast-rule"></div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="strap">
+    <span>REKO DIQ HOSTAGES: RESCUE UNDER WAY</span><span class="sep">◆</span>
+    <span>US FIRING SQUAD SET FOR 19:00 UTC</span><span class="sep">◆</span>
+    <span>BITCOIN ~$45,000, FEAR AT RECORD LOW</span>
+  </div>
+
+  <!-- NUMBERS -->
+  <div class="numbers">
+    <div class="ntitle">SATURDAY IN NUMBERS</div>
+    <div class="nrow">
+      <div class="ncell"><div class="nbig red">$45,008</div><div class="nlab">BITCOIN 00:16 UTC SAT</div></div>
+      <div class="ncell"><div class="nbig">65 yrs</div><div class="nlab">SINCE LAST US MILITARY EXECUTION (1961)</div></div>
+      <div class="ncell"><div class="nbig">5.5–3.5</div><div class="nlab">SINDAROV LEADS GUKESH, CHESS TITLE MATCH</div></div>
+      <div class="ncell"><div class="nbig red">64</div><div class="nlab">PAPUA TOLL (POLICE, FRI)</div></div>
+      <div class="ncell"><div class="nbig red">−2.37%</div><div class="nlab">NASDAQ, FRIDAY CLOSE</div></div>
+      <div class="ncell"><div class="nbig">19:00</div><div class="nlab">UTC DOUBLE EVENT: FORT HOOD + FORTNITE</div></div>
+    </div>
+  </div>
+
+  <!-- HEROES -->
+  <div class="heroes">
+
+    <div class="hero">
+      <div class="num">1</div>
+      <svg class="scene" viewBox="0 0 330 72" preserveAspectRatio="none">
+        <rect width="330" height="72" fill="#f3e3c2"/>
+        <polygon points="0,72 70,18 120,46 175,10 235,44 285,22 330,50 330,72" fill="#b98d5e"/>
+        <polygon points="0,72 55,34 105,54 165,26 225,56 330,38 330,72" fill="#8a5f38"/>
+        <rect x="140" y="52" width="34" height="12" fill="#5b4326"/>
+        <rect x="180" y="56" width="24" height="9" fill="#6e5230"/>
+        <rect x="150" y="40" width="4" height="14" fill="#3a2c18"/>
+        <polygon points="150,40 164,44 150,48" fill="#b3232a"/>
+        <circle cx="300" cy="14" r="8" fill="#e8a13c"/>
+      </svg>
+      <div class="kicker">PAKISTAN</div>
+      <h2>Hostages seized at Reko Diq copper-gold mine; rescue under way</h2>
+      <div class="sum">Balochistan Chief Minister Sarfraz Bugti confirmed Saturday that an operation is running to free workers taken at Barrick's Chagai project. The BLF, which claimed Friday's attack, says 20+ held incl. 2 South Africans + 1 Australian (unconfirmed); a military official put it at 3–4, no civilian or foreign casualties.</div>
+      <div class="why"><b>WHY IT MATTERS:</b> one of the world's largest undeveloped copper-gold deposits — the attack tests security for Pakistan's mining push.</div>
+      <div class="meta"><span class="src">REUTERS · ISLAMABAD, SAT</span><span class="chip">OFFICIAL</span></div>
+    </div>
+
+    <div class="hero">
+      <div class="num">2</div>
+      <svg class="scene" viewBox="0 0 330 72" preserveAspectRatio="none">
+        <rect width="330" height="72" fill="#2e3a5c"/>
+        <rect y="52" width="330" height="20" fill="#1d2742"/>
+        <circle cx="286" cy="14" r="7" fill="#e8dcc0"/>
+        <rect x="30" y="38" width="70" height="16" fill="#46557e"/>
+        <rect x="110" y="44" width="46" height="10" fill="#3a4870"/>
+        <rect x="170" y="14" width="3" height="42" fill="#d8cfae"/>
+        <rect x="173" y="14" width="26" height="14" fill="#b3232a"/>
+        <rect x="173" y="14" width="12" height="8" fill="#14213d"/>
+        <circle cx="258" cy="40" r="13" fill="#f6f0e2"/>
+        <line x1="258" y1="40" x2="258" y2="30" stroke="#14213d" stroke-width="2"/>
+        <line x1="258" y1="40" x2="266" y2="44" stroke="#14213d" stroke-width="2"/>
+      </svg>
+      <div class="kicker">UNITED STATES</div>
+      <h2>Firing squad set for 19:00 UTC: first US military execution since 1961</h2>
+      <div class="sum">Ex-Maj. Nidal Hasan, who killed 13 and wounded 30+ at Fort Hood in 2009, is set to die at 1 p.m. CST Saturday; the Supreme Court denied a stay Friday. First firing-squad execution since 1945; moved Thu→Sat for the families.</div>
+      <div class="why"><b>WHY IT MATTERS:</b> the defining scheduled event of Saturday — a 65-year first in US military justice.</div>
+      <div class="meta"><span class="src">AP · REUTERS</span><span class="chip today">TODAY 19:00 UTC</span></div>
+    </div>
+
+    <div class="hero">
+      <div class="num">3</div>
+      <svg class="scene" viewBox="0 0 330 72" preserveAspectRatio="none">
+        <rect width="330" height="72" fill="#fbf7ec"/>
+        <line x1="8" y1="20" x2="322" y2="20" stroke="#14213d" stroke-width="1" stroke-dasharray="5,3"/>
+        <text x="12" y="34" font-size="9" fill="#14213d" font-weight="bold">$50,000</text>
+        <polyline points="10,12 60,16 110,14 160,22 205,30 245,44 285,56 318,64" fill="none" stroke="#b3232a" stroke-width="3"/>
+        <polygon points="318,64 306,60 310,52" fill="#b3232a"/>
+        <text x="232" y="14" font-size="11" fill="#b3232a" font-weight="bold">−18% THIS WEEK</text>
+        <text x="222" y="70" font-size="9" fill="#555">FEAR &amp; GREED 4/100</text>
+      </svg>
+      <div class="kicker">MARKETS</div>
+      <h2>Bitcoin slides to about $45,000; fear index at record low</h2>
+      <div class="sum">$45,007.75 at 00:16 UTC Saturday — first below $50,000 since Aug 2024, about −18% on the week, heading for a 9th losing week (ties May 2022). Fear &amp; Greed hit a record-low 4/100. Trigger: Wednesday's NSA/CISA post-quantum advisory; nine BTC developers Fri made quantum-resistant signatures top priority.</div>
+      <div class="why"><b>WHY IT MATTERS:</b> quantum fear, not a hack — no evidence the code is broken.</div>
+      <div class="meta"><span class="src">MARKET DATA · SAT 00:16 UTC</span><span class="chip">CONFIRMED</span></div>
+    </div>
+
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+    <div class="ttitle">SATURDAY<br>UTC</div>
+    <div class="trow">
+      <div class="tcell"><div class="tt">00:16</div><div class="tl">BTC touches $45,008</div></div>
+      <div class="tcell"><div class="tt">DAWN</div><div class="tl">Reko Diq rescue confirmed</div></div>
+      <div class="tcell"><div class="tt">11:30</div><div class="tl">Qassem speech, Beirut</div></div>
+      <div class="tcell"><div class="tt">12:30</div><div class="tl">Chelsea v Liverpool</div></div>
+      <div class="tcell"><div class="tt">13:00</div><div class="tl">Snooker semi-final 1</div></div>
+      <div class="tcell"><div class="tt">14:00</div><div class="tl">F1 Abu Dhabi qualifying</div></div>
+      <div class="tcell"><div class="tt">19:00</div><div class="tl">Fort Hood + Fortnite finale</div></div>
+      <div class="tcell"><div class="tt">19:48</div><div class="tl">Falcon 9 NROL-132 window</div></div>
+    </div>
+  </div>
+
+  <!-- CARDS ROW 1: 4-8 -->
+  <div class="cards">
+
+    <div class="card">
+      <div class="num">4</div>
+      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
+        <rect width="200" height="34" fill="#232a3d"/>
+        <rect x="14" y="14" width="16" height="20" fill="#3c4767"/><rect x="36" y="9" width="20" height="25" fill="#46557e"/>
+        <rect x="62" y="16" width="14" height="18" fill="#3c4767"/><rect x="82" y="6" width="18" height="28" fill="#525f85"/>
+        <rect x="106" y="13" width="15" height="21" fill="#3c4767"/><rect x="128" y="18" width="17" height="16" fill="#46557e"/>
+        <rect x="152" y="10" width="16" height="24" fill="#3c4767"/>
+        <circle cx="46" cy="16" r="1.6" fill="#e8c96a"/><circle cx="90" cy="14" r="1.6" fill="#e8c96a"/><circle cx="158" cy="18" r="1.6" fill="#e8c96a"/>
+        <polygon points="120,2 126,10 118,10" fill="#e8a13c"/>
+      </svg>
+      <div class="kicker">UKRAINE</div>
+      <h3>Kyiv hit again Friday night: 2 dead, 10–12 wounded</h3>
+      <div class="sum">Ballistic missiles ~19:22 UTC Fri; rescue into Saturday. Fri was a Day of Mourning for 2–3 Dec attacks (14 killed, 88 injured).</div>
+      <div class="meta"><span class="src">UKRAINIAN OFFICIALS</span><span class="chips"><span class="chip">OFFICIAL</span><span class="chip date">FRI NIGHT</span></span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">5</div>
+      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
+        <rect width="200" height="34" fill="#9fb4c4"/>
+        <polygon points="16,30 34,14 52,30" fill="#e8e0c8"/><polygon points="58,30 76,16 94,30" fill="#ddd2b8"/>
+        <polygon points="100,30 118,14 136,30" fill="#e8e0c8"/><polygon points="142,30 160,16 178,30" fill="#ddd2b8"/>
+        <line x1="20" y1="2" x2="16" y2="10" stroke="#4a6a8a" stroke-width="1.4"/><line x1="60" y1="2" x2="56" y2="10" stroke="#4a6a8a" stroke-width="1.4"/>
+        <line x1="100" y1="2" x2="96" y2="10" stroke="#4a6a8a" stroke-width="1.4"/><line x1="140" y1="2" x2="136" y2="10" stroke="#4a6a8a" stroke-width="1.4"/>
+        <line x1="180" y1="2" x2="176" y2="10" stroke="#4a6a8a" stroke-width="1.4"/>
+        <rect y="30" width="200" height="4" fill="#6a8296"/>
+      </svg>
+      <div class="kicker">GAZA</div>
+      <h3>Camps declared "disaster zones"; more rain forecast Saturday</h3>
+      <div class="sum">22,500 tents flooded/damaged, 67 sites (GMO, Thu); UN counts 2,800+ shelters. WHO Fri: 570+ meningitis cases, 3 deaths.</div>
+      <div class="meta"><span class="src">GAZA GMO · WHO · UN</span><span class="chips"><span class="chip">OFFICIAL</span><span class="chip date">THU–FRI</span></span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">6</div>
+      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
+        <rect width="200" height="34" fill="#f3e3c2"/>
+        <rect x="84" y="16" width="32" height="18" fill="#e8e0c8"/>
+        <polygon points="80,16 100,6 120,16" fill="#8a5f38"/>
+        <rect x="97" y="1" width="3" height="7" fill="#8a5f38"/><rect x="94" y="3" width="9" height="2.4" fill="#8a5f38"/>
+        <rect x="96" y="23" width="8" height="11" fill="#5b4326"/>
+        <rect x="20" y="26" width="160" height="2" fill="#b98d5e"/>
+        <circle cx="40" cy="22" r="3" fill="#14213d"/><circle cx="160" cy="22" r="3" fill="#14213d"/>
+      </svg>
+      <div class="kicker">VENEZUELA</div>
+      <h3>González home; joins Machado at Coromoto pilgrimage today</h3>
+      <div class="sum">Landed Maiquetía Thu after ~27 months' exile. Sat Guanare pilgrimage: Machado urged prayer for 321 political prisoners.</div>
+      <div class="meta"><span class="src">FORO PENAL · REPORTS</span><span class="chips"><span class="chip today">TODAY</span><span class="chip date">HOME THU</span></span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">7</div>
+      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
+        <rect width="200" height="34" fill="#d8cfb8"/>
+        <polygon points="0,34 86,12 114,12 200,34" fill="#5c5c5c"/>
+        <line x1="100" y1="13" x2="100" y2="34" stroke="#e8e0c8" stroke-width="2" stroke-dasharray="4,3"/>
+        <rect x="8" y="6" width="22" height="10" fill="#8a8a8a"/><rect x="170" y="6" width="22" height="10" fill="#8a8a8a"/>
+        <circle cx="150" cy="8" r="4" fill="#b3232a"/>
+      </svg>
+      <div class="kicker">LEBANON</div>
+      <h3>Qassem speech Saturday; protests enter fifth day</h3>
+      <div class="sum">Hezbollah chief Qassem speaks ~11:30 UTC Sat. Grenade + gunfire Thu night wounded 3 soldiers on Beirut's airport road (army-confirmed Fri).</div>
+      <div class="meta"><span class="src">LEBANESE ARMY</span><span class="chips"><span class="chip">OFFICIAL</span><span class="chip today">TODAY</span></span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">8</div>
+      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
+        <rect width="200" height="34" fill="#fbf7ec"/>
+        <rect x="18" y="6" width="20" height="26" fill="#14213d"/><rect x="48" y="11" width="20" height="21" fill="#46557e"/>
+        <rect x="78" y="17" width="20" height="15" fill="#8a97b8"/><rect x="108" y="23" width="20" height="9" fill="#b3232a"/>
+        <rect x="138" y="27" width="20" height="5" fill="#b3232a"/>
+        <polyline points="18,8 58,13 88,19 118,25 158,30" fill="none" stroke="#b3232a" stroke-width="2"/>
+      </svg>
+      <div class="kicker">US ECONOMY</div>
+      <h3>US jobs fall 6,000; AI rout deepens Friday</h3>
+      <div class="sum">Payrolls −6,000 vs +86–90k exp.; jobless 4.0%. Nasdaq −2.37%, Nvidia −7.81%. Futures: &gt;90% odds of a 25bp Fed HIKE Dec 9.</div>
+      <div class="meta"><span class="src">BLS · MARKET CLOSE</span><span class="chips"><span class="chip">OFFICIAL</span><span class="chip date">FRI</span></span></div>
+    </div>
+
+  </div>
+
+  <!-- CARDS ROW 2: 9-13 -->
+  <div class="cards">
+
+    <div class="card">
+      <div class="num">9</div>
+      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
+        <rect width="200" height="34" fill="#cfe0c8"/>
+        <polygon points="0,34 60,8 110,22 150,6 200,20 200,34" fill="#4a7a4a"/>
+        <polygon points="0,34 80,16 140,26 200,14 200,34" fill="#356035"/>
+        <rect x="88" y="24" width="10" height="7" fill="#e8e0c8"/><polygon points="86,24 93,19 100,24" fill="#8a5f38"/>
+      </svg>
+      <div class="kicker">INDONESIA · PAPUA</div>
+      <h3>Toll reaches 64 as recovery runs into Saturday</h3>
+      <div class="sum">Police Fri: 62 dead in Papua + 2 Kendari; 69 injured, 11,111 displaced. Power/fuel/health restoring; no Sat update.</div>
+      <div class="meta"><span class="src">INDONESIAN POLICE</span><span class="chips"><span class="chip">OFFICIAL</span><span class="chip date">FRI</span></span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">10</div>
+      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
+        <rect width="200" height="34" fill="#2e3a5c"/>
+        <polygon points="100,2 108,14 108,26 92,26 92,14" fill="#f6f0e2"/>
+        <polygon points="92,22 84,30 92,28" fill="#b3232a"/><polygon points="108,22 116,30 108,28" fill="#b3232a"/>
+        <polygon points="96,26 104,26 100,33" fill="#e8a13c"/>
+        <circle cx="40" cy="8" r="1.4" fill="#e8e0c8"/><circle cx="160" cy="6" r="1.4" fill="#e8e0c8"/><circle cx="180" cy="14" r="1.4" fill="#e8e0c8"/>
+      </svg>
+      <div class="kicker">SPACE</div>
+      <h3>Falcon 9 to lift NRO spy satellites Sat, window 19:48 UTC</h3>
+      <div class="sum">NROL-132 from Vandenberg SLC-4E, slipped from Fri. Booster B1088's 21st flight; satellite count undisclosed.</div>
+      <div class="meta"><span class="src">SPACEX · NRO</span><span class="chips"><span class="chip today">TODAY</span></span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">11</div>
+      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
+        <rect width="200" height="34" fill="#3a2a5c"/>
+        <polygon points="30,0 55,34 70,34 45,0" fill="#e8c96a" opacity=".55"/>
+        <polygon points="170,0 145,34 130,34 155,0" fill="#e8c96a" opacity=".55"/>
+        <polygon points="100,8 104,17 113,17 106,22 108,30 100,25 92,30 94,22 87,17 96,17" fill="#e8c96a"/>
+        <rect y="30" width="200" height="4" fill="#241a3d"/>
+      </svg>
+      <div class="kicker">TECH · GAMES</div>
+      <h3>Fortnite finale tonight: Drake performs as Chapter 7 ends</h3>
+      <div class="sum">"Out of Time" Sat 19:00 UTC (doors 18:20). Drake = Captain X, first show in 3 years; Fortnite Infinite follows.</div>
+      <div class="meta"><span class="src">EPIC GAMES</span><span class="chips"><span class="chip today">TODAY 19:00</span></span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">12</div>
+      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
+        <rect width="200" height="34" fill="#fbf7ec"/>
+        <g>
+          <rect x="70" y="3" width="8" height="8" fill="#14213d"/><rect x="86" y="3" width="8" height="8" fill="#14213d"/><rect x="102" y="3" width="8" height="8" fill="#14213d"/><rect x="118" y="3" width="8" height="8" fill="#14213d"/>
+          <rect x="78" y="11" width="8" height="8" fill="#14213d"/><rect x="94" y="11" width="8" height="8" fill="#14213d"/><rect x="110" y="11" width="8" height="8" fill="#14213d"/>
+          <rect x="70" y="19" width="8" height="8" fill="#14213d"/><rect x="86" y="19" width="8" height="8" fill="#14213d"/><rect x="102" y="19" width="8" height="8" fill="#14213d"/><rect x="118" y="19" width="8" height="8" fill="#14213d"/>
+        </g>
+        <rect x="68" y="1" width="60" height="28" fill="none" stroke="#14213d" stroke-width="1.4"/>
+        <text x="136" y="14" font-size="9" fill="#14213d" font-weight="bold">5.5–3.5</text>
+        <text x="136" y="24" font-size="7.5" fill="#555">GAME 10 SUN</text>
+      </svg>
+      <div class="kicker">CHESS</div>
+      <h3>Rest day Saturday: Sindarov two points from the crown</h3>
+      <div class="sum">Game 9 Fri drawn in 41 moves; Sindarov leads Gukesh 5.5–3.5, first to 7.5. Youngest title match ever (both 20).</div>
+      <div class="meta"><span class="src">FIDE · MATCH REPORTS</span><span class="chips"><span class="chip">CONFIRMED</span><span class="chip date">FRI</span></span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">13</div>
+      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
+        <rect width="200" height="34" fill="#9fc4d8"/>
+        <polygon points="0,0 60,0 40,34 0,34" fill="#c8a878"/>
+        <polygon points="200,0 140,0 160,34 200,34" fill="#c8a878"/>
+        <rect x="82" y="14" width="36" height="8" fill="#5c5c5c"/>
+        <rect x="96" y="9" width="8" height="6" fill="#e8e0c8"/>
+        <circle cx="100" cy="28" r="2.4" fill="#b3232a"/>
+      </svg>
+      <div class="kicker">IRAN · HORMUZ</div>
+      <h3>Hormuz strait stays closed; mine claim unverified</h3>
+      <div class="sum">Effectively closed into Sat. IRGC: 3 tankers hit mines since Thu — none named, UKMTO no corroboration. Brent $91.63 Fri.</div>
+      <div class="meta"><span class="src">IRGC · REUTERS</span><span class="chips"><span class="chip claim">CLAIM</span><span class="chip date">FRI</span></span></div>
+    </div>
+
+  </div>
+
+  <!-- MAP + BRIEFS -->
+  <div class="mapbriefs">
+    <div class="mapbox">
+      <div class="mtitle">WHERE IT HAPPENED — PINS 1–13</div>
+      <svg viewBox="0 0 318 168">
+        <rect width="318" height="168" fill="#eef3f6"/>
+        <!-- North America -->
+        <path d="M18,38 L40,22 L78,16 L96,26 L92,44 L78,58 L66,52 L58,66 L44,74 L38,62 L26,56 Z" fill="#b9c4a8"/>
+        <!-- South America -->
+        <path d="M62,86 L80,80 L90,92 L84,116 L74,134 L66,120 L60,100 Z" fill="#b9c4a8"/>
+        <!-- Europe -->
+        <path d="M140,30 L160,22 L176,28 L172,42 L158,48 L146,44 Z" fill="#b9c4a8"/>
+        <!-- Africa -->
+        <path d="M146,56 L168,52 L182,62 L178,88 L166,104 L154,88 L146,70 Z" fill="#b9c4a8"/>
+        <!-- Asia -->
+        <path d="M178,26 L230,16 L272,24 L282,40 L262,52 L246,66 L232,58 L214,64 L200,54 L186,44 Z" fill="#b9c4a8"/>
+        <!-- SE Asia / Indonesia -->
+        <path d="M238,78 L258,74 L272,82 L264,92 L246,90 Z" fill="#b9c4a8"/>
+        <!-- Australia -->
+        <path d="M258,104 L282,100 L292,112 L284,126 L264,124 L256,114 Z" fill="#b9c4a8"/>
+        <!-- pins: cx,cy,label -->
+        <g font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">
+          <circle cx="216" cy="58" r="7" fill="#b3232a"/><text x="216" y="61">1</text>
+          <circle cx="52" cy="52" r="7" fill="#b3232a"/><text x="52" y="55">2</text>
+          <circle cx="112" cy="60" r="7" fill="#b3232a"/><text x="112" y="63">3</text>
+          <circle cx="178" cy="34" r="7" fill="#14213d"/><text x="178" y="37">4</text>
+          <circle cx="184" cy="56" r="7" fill="#14213d"/><text x="184" y="59">5</text>
+          <circle cx="74" cy="84" r="7" fill="#14213d"/><text x="74" y="87">6</text>
+          <circle cx="192" cy="48" r="7" fill="#14213d"/><text x="192" y="51">7</text>
+          <circle cx="72" cy="42" r="7" fill="#14213d"/><text x="72" y="45">8</text>
+          <circle cx="264" cy="88" r="7" fill="#14213d"/><text x="264" y="91">9</text>
+          <circle cx="30" cy="46" r="7" fill="#14213d"/><text x="30" y="49">10</text>
+          <circle cx="60" cy="34" r="7" fill="#14213d"/><text x="60" y="37">11</text>
+          <circle cx="222" cy="44" r="7" fill="#14213d"/><text x="222" y="47">12</text>
+          <circle cx="204" cy="58" r="7" fill="#14213d"/><text x="204" y="61">13</text>
+        </g>
+        <text x="8" y="160" font-size="8" fill="#555">3 = global markets · 11 = online event · schematic map</text>
+      </svg>
+      <div style="font-size:8.6px;line-height:1.35;color:#333;border-top:1px solid #ddd2b8;padding-top:3px;">
+        <b>1</b> Pakistan · <b>2</b> Fort Hood, US · <b>3</b> Global markets · <b>4</b> Kyiv · <b>5</b> Gaza · <b>6</b> Venezuela · <b>7</b> Beirut · <b>8</b> US economy · <b>9</b> Papua · <b>10</b> Vandenberg · <b>11</b> Online · <b>12</b> Chess · <b>13</b> Hormuz
+      </div>
+    </div>
+
+    <div class="briefs">
+      <div class="btitle">THE BRIEFS — 14 TO 31</div>
+      <div class="bcols">
+        <div class="bcol">
+          <div class="brief"><span class="bn">14</span> <span class="bk">AUSTRALIA</span> Sydney cool change Sat: max 27°C after Friday's 41.1°C peak; UV 11 extreme. <span class="blab">FORECAST · BoM</span></div>
+          <div class="brief"><span class="bn">15</span> <span class="bk">US</span> Bolton jailed 6 months Fri; $2.25m fine under his plea; report to prison by 8 Feb. <span class="blab">CONFIRMED · AP</span></div>
+          <div class="brief"><span class="bn">16</span> <span class="bk">EUROPE</span> Lagarde picked to chair the World Economic Forum Fri; starts late March. <span class="blab">OFFICIAL</span></div>
+          <div class="brief"><span class="bn">17</span> <span class="bk">EUROPE</span> Russia summons UK/French envoys over alleged call transcript; London/Paris deny it. <span class="blab">CLAIM TRANSCRIPT</span></div>
+          <div class="brief"><span class="bn">18</span> <span class="bk">S. AMERICA</span> Milei's first day chairing Mercosur Sat after Friday's handover from Orsi. <span class="blab">CONFIRMED</span></div>
+          <div class="brief"><span class="bn">19</span> <span class="bk">YEMEN</span> Govt claims 12 raids on Taiz Thu; coalition says it downed a Riyadh-bound missile Fri. <span class="blab">CLAIM BOTH SIDES</span></div>
+          <div class="brief"><span class="bn">20</span> <span class="bk">US</span> Trump pardons Billie Holiday posthumously (1947 case), among 63 pardons incl. Joe Louis. <span class="blab">OFFICIAL · DOJ</span></div>
+          <div class="brief"><span class="bn">21</span> <span class="bk">CRICKET</span> South Africa 357/8 beat Bangladesh by 123 runs Fri, sealing the ODI series 2–0. <span class="blab">CONFIRMED</span></div>
+          <div class="brief"><span class="bn">22</span> <span class="bk">SNOOKER</span> UK Championship semis Sat: Trump v Chang, Wu v Zhang. <span class="blab">TODAY 13:00 + 19:00 GMT</span></div>
+        </div>
+        <div class="bcol">
+          <div class="brief"><span class="bn">23</span> <span class="bk">F1</span> Abu Dhabi Grand Prix qualifying Sat 14:00 GMT. <span class="blab">TODAY</span></div>
+          <div class="brief"><span class="bn">24</span> <span class="bk">FOOTBALL</span> Premier League Sat: Chelsea v Liverpool 12:30 GMT. <span class="blab">TODAY</span></div>
+          <div class="brief"><span class="bn">25</span> <span class="bk">GOLF</span> Australian Open R3 Sat; Joaquin Niemann leads at −8 after Fri. <span class="blab">TODAY</span></div>
+          <div class="brief"><span class="bn">26</span> <span class="bk">INDIA</span> SpiceJet suspends scheduled flights 5–10 Dec from Sat (announced Fri). <span class="blab">CONFIRMED</span></div>
+          <div class="brief"><span class="bn">27</span> <span class="bk">GLOBAL</span> Hanukkah's first full day Sat; World Soil Day + Volunteer Day also Sat. <span class="blab">CONFIRMED</span></div>
+          <div class="brief"><span class="bn">28</span> <span class="bk">PACIFIC</span> Record El Niño peak window opens: seas +3.6°C, strongest since 1950 (WMO Thu). <span class="blab">OFFICIAL</span></div>
+          <div class="brief"><span class="bn">29</span> <span class="bk">SPORT</span> Japan beat Colombia 2–1 in U-17 World Cup last 16, Doha, Fri. <span class="blab">CONFIRMED</span></div>
+          <div class="brief"><span class="bn">30</span> <span class="bk">CHESS</span> US regulators sued FIDE president Timur Turlov for alleged securities fraud Fri. <span class="blab">REPORTED</span></div>
+          <div class="brief"><span class="bn">31</span> <span class="bk">EUROPE</span> Girl dies in Channel crossing Fri; Tuam remains total reaches 130 (Fri). <span class="blab">CONFIRMED</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATE CHECK -->
+  <div class="datecheck">
+    <div class="dtitle">DATE CHECK — NOT SATURDAY (seen elsewhere with the wrong date)</div>
+    <div class="dcols">
+      <div class="dcol">
+        <b>"25 dead in Kyiv"</b> — toll is 14 (2–3 Dec) + 2 Fri night · <b>Sarov blast</b> — Thu 3 Dec · <b>Kim "returns Sat"</b> — train crossed dawn Fri · <b>Gaza tents "Sat"</b> — Thu GMO count · <b>Lebanon grenade "Sat"</b> — Thu night
+      </div>
+      <div class="dcol">
+        <b>Buffett (96) + Caine (93) deaths</b> — Tue 1 Dec · <b>UN $2.8bn Horn of Africa appeal + ADB package</b> — 2 Dec · <b>India quota/delimitation bills 177–65</b> — Rajya Sabha vote Thu 3 Dec · <b>Australia 33-run win</b> — Wed 2 Dec · <b>Chess Game 10</b> — Sun 6 Dec · <b>Çorum quake M5.5</b> — Thu 3 Dec
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <b>CONFIRMED</b> 2+ outlets · <b>OFFICIAL</b> agency/court/data · <b>CLAIM</b> one side, unverified · <b>TODAY</b> scheduled Saturday · <b>FORECAST</b> still to come<br>
+    Every story happened or was first reported on Saturday 5 December 2026 (any time zone) unless date-chipped. Scenes are editorial illustrations, not photographs.
+  </div>
+
+</div>
+</body>
+</html>
