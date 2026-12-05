@@ -13,156 +13,123 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #e9e2d0; }
   .page {
-    width: 1024px; height: 1024px; padding: 10px;
+    width: 1024px; height: 1024px; padding: 8px;
     background: #f6f0e2; color: #1c1c1c;
     font-family: "InstrumentSans", sans-serif;
-    display: flex; flex-direction: column; gap: 2px; overflow: hidden;
+    display: flex; flex-direction: column; gap: 4px; overflow: hidden;
   }
-  /* ---------- masthead ---------- */
-  .masthead {
-    background: #14213d; color: #f6f0e2; height: 68px; flex: none;
-    padding: 7px 14px 5px; position: relative;
-  }
+  /* masthead */
+  .masthead { background: #14213d; color: #f6f0e2; height: 80px; flex: none; padding: 6px 14px 4px; }
   .mast-top { display: flex; justify-content: space-between; align-items: baseline; }
-  .mast-name { font-size: 12px; font-weight: bold; letter-spacing: 3.5px; }
-  .mast-count { font-size: 10px; letter-spacing: 1.6px; color: #d8cfae; }
-  .mast-date { font-family: "Gloock", serif; font-size: 36px; line-height: 1.1; margin-top: 1px; }
-  .mast-rule { position: absolute; left: 14px; right: 14px; bottom: 6px; border-top: 1px solid #b3232a; }
-  /* ---------- strap ---------- */
-  .strap {
-    background: #b3232a; color: #fff; height: 22px; flex: none;
-    font-size: 12px; font-weight: bold; letter-spacing: .3px;
-    display: flex; align-items: center; justify-content: center; gap: 9px;
-  }
-  .strap span.sep { opacity: .65; font-weight: normal; }
-  /* ---------- numbers strip ---------- */
-  .numbers {
-    height: 44px; flex: none; border: 1.5px solid #14213d; background: #fbf7ec;
-    display: flex; align-items: stretch;
-  }
-  .numbers .ntitle {
-    background: #14213d; color: #f6f0e2; font-size: 9.5px; font-weight: bold;
-    letter-spacing: 1.2px; writing-mode: vertical-rl; transform: rotate(180deg);
-    display: flex; align-items: center; justify-content: center; padding: 2px 0; width: 22px; flex: none;
-  }
+  .mast-name { font-size: 11.5px; font-weight: bold; letter-spacing: 3.2px; color: #e8c96a; }
+  .mast-count { font-size: 9.5px; letter-spacing: 1.4px; color: #d8cfae; text-align: right; }
+  .mast-date { font-family: "Gloock", serif; font-size: 36px; line-height: 1.05; margin-top: 0; }
+  .mast-sub { font-size: 10.5px; color: #e8e0c8; margin-top: 1px; }
+  /* numbers */
+  .numbers { height: 48px; flex: none; border: 1.5px solid #14213d; background: #fbf7ec; display: flex; }
+  .numbers .ntitle { background: #14213d; color: #f6f0e2; font-size: 8.5px; font-weight: bold; letter-spacing: .8px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.25; width: 60px; flex: none; padding: 2px; }
   .numbers .nrow { display: flex; flex: 1; }
-  .numbers .ncell { flex: 1; text-align: center; padding: 4px 2px 2px; border-left: 1px solid #d9d0b8; }
+  .numbers .ncell { flex: 1; text-align: center; padding: 3px 2px 2px; border-left: 1px solid #d9d0b8; }
   .numbers .ncell:first-child { border-left: none; }
-  .numbers .nbig { font-family: "Lora", serif; font-weight: bold; font-size: 18px; line-height: 1.0; color: #14213d; }
+  .numbers .nbig { font-family: "Lora", serif; font-weight: bold; font-size: 19px; line-height: 1.0; color: #14213d; }
   .numbers .nbig.red { color: #b3232a; }
-  .numbers .nlab { font-size: 7.6px; letter-spacing: .2px; color: #444; margin-top: 1px; line-height: 1.12; }
-  /* ---------- heroes ---------- */
-  .heroes { display: flex; gap: 7px; height: 232px; flex: none; }
-  .hero {
-    flex: 1; background: #fbf7ec; border: 1.5px solid #14213d;
-    padding: 6px 8px 5px; display: flex; flex-direction: column; position: relative;
-  }
-  .hero svg.scene { width: 100%; height: 48px; display: block; flex: none; }
-  .num {
-    position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%;
-    background: #b3232a; color: #fff; font-weight: bold; font-size: 12px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .kicker { font-size: 9.5px; font-weight: bold; letter-spacing: 1.6px; color: #b3232a; margin-top: 5px; }
-  .hero h2 { font-family: "Lora", serif; font-weight: bold; font-size: 17.5px; line-height: 1.14; margin-top: 2px; }
-  .hero .sum { font-size: 10.2px; line-height: 1.28; margin-top: 3px; color: #262626; }
-  .hero .why { font-size: 9.8px; line-height: 1.27; margin-top: 3px; color: #14213d; }
-  .hero .why b { letter-spacing: .6px; }
-  .meta { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 4px; border-top: 1px solid #ddd2b8; }
-  .src { font-size: 8.5px; letter-spacing: .5px; color: #555; font-weight: bold; }
-  .chip { font-size: 8px; font-weight: bold; letter-spacing: .8px; padding: 1px 5px; border-radius: 2px; color: #fff; background: #14213d; }
-  .chip.claim { background: #b3232a; }
-  .chip.today { background: #8a6d1f; }
-  .chip.date { background: #6b6b6b; }
-  /* ---------- timeline ---------- */
-  .timeline {
-    height: 28px; flex: none; border: 1.5px solid #14213d; background: #fbf7ec;
-    display: flex; align-items: stretch;
-  }
-  .timeline .ttitle {
-    background: #14213d; color: #f6f0e2; font-size: 9px; font-weight: bold; letter-spacing: 1px;
-    display: flex; align-items: center; justify-content: center; padding: 0 6px; flex: none;
-  }
+  .numbers .nlab { font-size: 7.8px; color: #444; margin-top: 2px; line-height: 1.15; }
+  /* timeline */
+  .timeline { height: 28px; flex: none; border: 1.5px solid #14213d; background: #fbf7ec; display: flex; }
+  .timeline .ttitle { background: #b3232a; color: #fff; font-size: 8.5px; font-weight: bold; letter-spacing: .8px; display: flex; align-items: center; justify-content: center; padding: 0 5px; flex: none; text-align: center; line-height: 1.1; }
   .timeline .trow { display: flex; flex: 1; align-items: center; }
-  .timeline .tcell { flex: 1; text-align: center; padding: 1px 1px; border-left: 1px solid #d9d0b8; }
+  .timeline .tcell { flex: 1; text-align: center; padding: 1px; border-left: 1px solid #d9d0b8; }
   .timeline .tcell:first-child { border-left: none; }
-  .timeline .tt { font-weight: bold; font-size: 10px; color: #b3232a; }
-  .timeline .tl { font-size: 8px; color: #333; line-height: 1.15; }
-  /* ---------- cards ---------- */
-  .cards { display: flex; gap: 6px; height: 129px; flex: none; }
-  .card {
-    flex: 1; background: #fbf7ec; border: 1.2px solid #14213d;
-    padding: 4px 6px 4px; display: flex; flex-direction: column; position: relative;
-  }
-  .card .num { width: 16px; height: 16px; font-size: 10px; top: 3px; left: 3px; }
-  .card svg.scene { width: 100%; height: 21px; display: block; flex: none; }
+  .timeline .tt { font-weight: bold; font-size: 10.5px; color: #b3232a; line-height: 1.1; }
+  .timeline .tl { font-size: 7.8px; color: #333; line-height: 1.12; }
+  /* heroes */
+  .heroes { display: flex; gap: 6px; height: 288px; flex: none; }
+  .hero { flex: 1; background: #fbf7ec; border: 1.5px solid #14213d; padding: 5px 8px 5px; display: flex; flex-direction: column; position: relative; }
+  .hero svg.scene { width: 100%; height: 86px; display: block; flex: none; border: 1px solid #14213d; }
+  .num { position: absolute; top: 8px; left: 8px; width: 24px; height: 24px; border-radius: 50%; background: #b3232a; color: #fff; font-weight: bold; font-size: 14px; display: flex; align-items: center; justify-content: center; border: 2px solid #fbf7ec; z-index: 3; }
+  .banner { position: absolute; top: 72px; right: 8px; background: #b3232a; color: #fff; font-size: 9.5px; font-weight: bold; letter-spacing: .8px; padding: 2px 7px; z-index: 3; }
+  .kicker { font-size: 9.5px; font-weight: bold; letter-spacing: 1.6px; color: #b3232a; margin-top: 5px; }
+  .hero h2 { font-family: "Lora", serif; font-weight: bold; font-size: 25px; line-height: 1.08; margin-top: 1px; }
+  .hero .sum { font-size: 11px; line-height: 1.25; margin-top: 3px; color: #262626; }
+  .hero .why { font-size: 10.5px; line-height: 1.24; margin-top: 3px; color: #14213d; background: #f3e9d2; padding: 3px 6px; }
+  .hero .why b { color: #b3232a; letter-spacing: .5px; font-size: 9.5px; }
+  .meta { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 4px; border-top: 1px solid #ddd2b8; }
+  .src { font-size: 8.6px; letter-spacing: .4px; color: #555; font-weight: bold; }
+  .chip { font-size: 8px; font-weight: bold; letter-spacing: .7px; padding: 2px 6px; border-radius: 2px; color: #fff; background: #1f7a3d; }
+  .chip.claim { background: #b3232a; } .chip.today { background: #8a6d1f; } .chip.official { background: #14213d; } .chip.data { background: #5b4a8a; } .chip.date { background: #6b6b6b; }
+  /* cards */
+  .cards { display: flex; gap: 5px; height: 136px; flex: none; }
+  .card { flex: 1; background: #fbf7ec; border: 1.2px solid #14213d; padding: 4px 6px 4px; display: flex; flex-direction: column; position: relative; }
+  .card .num { width: 17px; height: 17px; font-size: 10px; top: 6px; left: 6px; border-width: 1.5px; }
+  .card svg.scene { width: 100%; height: 34px; display: block; flex: none; border: 1px solid #14213d; }
+  .card .cbanner { position: absolute; top: 27px; right: 6px; background: #14213d; color: #fff; font-size: 7.2px; font-weight: bold; letter-spacing: .5px; padding: 1px 4px; z-index: 3; }
   .card .kicker { font-size: 8px; margin-top: 3px; letter-spacing: 1.1px; }
-  .card h3 { font-family: "Lora", serif; font-weight: bold; font-size: 11.5px; line-height: 1.15; margin-top: 1px; }
-  .card .sum { font-size: 8.8px; line-height: 1.23; margin-top: 2px; color: #2b2b2b; }
+  .card h3 { font-family: "Lora", serif; font-weight: bold; font-size: 14.5px; line-height: 1.12; margin-top: 1px; }
+  .card .sum { font-size: 9.6px; line-height: 1.22; margin-top: 2px; color: #2b2b2b; }
   .card .meta { padding-top: 3px; }
-  .card .src { font-size: 7.5px; }
-  .card .chip { font-size: 7px; padding: 1px 4px; }
+  .card .src { font-size: 7.4px; }
+  .card .chip { font-size: 6.8px; padding: 1px 4px; }
   .chips { display: flex; gap: 3px; }
-  /* ---------- map + briefs ---------- */
-  .mapbriefs { display: flex; gap: 7px; height: 242px; flex: none; }
-  .mapbox { width: 280px; flex: none; border: 1.5px solid #14213d; background: #fbf7ec; padding: 5px 6px; display: flex; flex-direction: column; }
-  .mapbox .mtitle { font-size: 9.5px; font-weight: bold; letter-spacing: 1.6px; color: #14213d; }
+  /* map + briefs */
+  .mapbriefs { display: flex; gap: 6px; height: 192px; flex: none; }
+  .mapbox { width: 318px; flex: none; border: 1.5px solid #14213d; background: #fbf7ec; padding: 5px 7px; display: flex; flex-direction: column; }
+  .mapbox .mtitle { font-size: 9.5px; font-weight: bold; letter-spacing: 1.5px; color: #14213d; }
   .mapbox svg { flex: 1; width: 100%; }
-  .briefs { flex: 1; border: 1.5px solid #14213d; background: #fbf7ec; padding: 5px 8px; }
-  .briefs .btitle { font-size: 9.5px; font-weight: bold; letter-spacing: 1.6px; color: #14213d; border-bottom: 1px solid #ddd2b8; padding-bottom: 2px; }
-  .briefs .bcols { display: flex; gap: 8px; margin-top: 3px; }
+  .mapbox .mfoot { font-size: 7.9px; line-height: 1.25; color: #333; border-top: 1px solid #ddd2b8; padding-top: 3px; }
+  .briefs { flex: 1; border: 1.5px solid #14213d; background: #fbf7ec; padding: 5px 9px; }
+  .briefs .btitle { font-size: 9.5px; font-weight: bold; letter-spacing: 1.5px; color: #14213d; border-bottom: 1px solid #ddd2b8; padding-bottom: 2px; display: flex; justify-content: space-between; }
+  .briefs .bcols { display: flex; gap: 14px; margin-top: 2px; }
   .briefs .bcol { flex: 1; }
-  .brief { font-size: 8.8px; line-height: 1.22; padding: 1.5px 0; border-bottom: 1px dotted #ddd2b8; }
+  .brief { font-size: 10.5px; line-height: 1.12; padding: 1.6px 0; border-bottom: 1px dotted #ddd2b8; }
   .brief:last-child { border-bottom: none; }
   .brief .bn { font-weight: bold; color: #b3232a; }
-  .brief .bk { font-weight: bold; letter-spacing: .4px; font-size: 8.2px; color: #14213d; }
-  .brief .blab { font-size: 7.5px; font-weight: bold; color: #8a6d1f; letter-spacing: .5px; }
-  /* ---------- date check ---------- */
-  .datecheck {
-    border: 2px solid #b3232a; background: #fdf3ec; padding: 3px 8px; flex: none;
-  }
-  .datecheck .dtitle { font-size: 10px; font-weight: bold; letter-spacing: 1.6px; color: #b3232a; }
-  .datecheck .dcols { display: flex; gap: 12px; margin-top: 2px; }
-  .datecheck .dcol { flex: 1; font-size: 8.5px; line-height: 1.24; color: #333; }
-  .datecheck .dcol b { color: #b3232a; }
-  /* ---------- footer ---------- */
-  .footer {
-    background: #14213d; color: #e8e0c8; flex: none; padding: 3px 10px;
-    font-size: 8.3px; line-height: 1.3; text-align: center;
-  }
-  .footer b { color: #fff; letter-spacing: .5px; }
+  .brief .bk { font-weight: bold; letter-spacing: .3px; color: #14213d; }
+  .brief .blab { font-size: 8px; font-weight: bold; color: #8a6d1f; letter-spacing: .4px; }
+  /* date check */
+  .datecheck { border: 2px solid #b3232a; background: #fdf3ec; padding: 3px 9px 4px; flex: none; height: 44px; }
+  .datecheck .dtitle { font-size: 10px; font-weight: bold; letter-spacing: 1.4px; color: #b3232a; }
+  .datecheck .dtext { font-size: 9.6px; line-height: 1.28; color: #333; margin-top: 1px; }
+  .datecheck .dtext b { color: #b3232a; }
+  /* footer */
+  .footer { background: #14213d; color: #e8e0c8; flex: none; padding: 3px 10px; font-size: 8.4px; line-height: 1.3; text-align: center; }
+  .footer b { color: #fff; letter-spacing: .4px; }
 </style>
 </head>
 <body>
 <div class="page">
 
-  <!-- MASTHEAD -->
   <div class="masthead">
     <div class="mast-top">
       <div class="mast-name">THE WORLD IN ONE DAY</div>
-      <div class="mast-count">36 SOURCED STORIES · 11 REGIONS · DATE-CHECKED</div>
+      <div class="mast-count">27 SOURCED STORIES · 11 REGIONS<br>ALL TIMES UTC · DATE-CHECKED</div>
     </div>
     <div class="mast-date">Saturday 5 December 2026</div>
-    <div class="mast-rule"></div>
+    <div class="mast-sub">Fort Hood execution carried out · Ukraine toll reaches 12 · Reko Diq siege over · Gambia counts marbles</div>
   </div>
 
-  <!-- TICKER -->
-  <div class="strap">
-    <span>MISSILES KILL 12 IN UKRAINE</span><span class="sep">◆</span>
-    <span>REKO DIQ HOSTAGES HELD</span><span class="sep">◆</span>
-    <span>GAMBIA VOTES BY MARBLE</span>
-  </div>
-
-  <!-- NUMBERS -->
   <div class="numbers">
     <div class="ntitle">SATURDAY IN NUMBERS</div>
     <div class="nrow">
-      <div class="ncell"><div class="nbig red">12</div><div class="nlab">KILLED IN UKRAINE BARRAGE · REUTERS SAT</div></div>
-      <div class="ncell"><div class="nbig">1.15m</div><div class="nlab">GAMBIA VOTERS</div></div>
-      <div class="ncell"><div class="nbig red">$41,400</div><div class="nlab">BITCOIN · REUTERS 13:05 GMT</div></div>
-      <div class="ncell"><div class="nbig">950+</div><div class="nlab">SECURED AT REKO DIQ</div></div>
-      <div class="ncell"><div class="nbig red">12</div><div class="nlab">GAZA CAMPS FLOODED</div></div>
-      <div class="ncell"><div class="nbig red">26</div><div class="nlab">FUJIAN TUNNEL DEAD</div></div>
+      <div class="ncell"><div class="nbig red">19:17</div><div class="nlab">UTC · HASAN PRONOUNCED DEAD</div></div>
+      <div class="ncell"><div class="nbig red">12</div><div class="nlab">KILLED IN UKRAINE · REUTERS</div></div>
+      <div class="ncell"><div class="nbig red">8</div><div class="nlab">HOSTAGES KILLED AT REKO DIQ</div></div>
+      <div class="ncell"><div class="nbig">1,251</div><div class="nlab">EVACUATED AT REKO DIQ · AP</div></div>
+      <div class="ncell"><div class="nbig red">$42,905</div><div class="nlab">BITCOIN 19:43 UTC · −12.75%</div></div>
+      <div class="ncell"><div class="nbig">1.15m</div><div class="nlab">GAMBIA VOTERS · COUNTING</div></div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="ttitle">THE DAY<br>IN UTC</div>
+    <div class="trow">
+      <div class="tcell"><div class="tt">04:56</div><div class="tl">Tanker hit off Fujairah</div></div>
+      <div class="tcell"><div class="tt">08:00</div><div class="tl">Gambia polls open</div></div>
+      <div class="tcell"><div class="tt">12:30</div><div class="tl">Chelsea 3–0 Liverpool</div></div>
+      <div class="tcell"><div class="tt">14:54</div><div class="tl">Reuters: Ukraine 12</div></div>
+      <div class="tcell"><div class="tt">17:00</div><div class="tl">Gambia polls close</div></div>
+      <div class="tcell"><div class="tt">18:01</div><div class="tl">Reko Diq over</div></div>
+      <div class="tcell"><div class="tt">19:17</div><div class="tl">Fort Hood executed</div></div>
+      <div class="tcell"><div class="tt">21:00</div><div class="tl">Falcon · Gambia prelim</div></div>
     </div>
   </div>
 
@@ -170,254 +137,267 @@
   <div class="heroes">
 
     <div class="hero">
-      <div class="num">1</div>
-      <svg class="scene" viewBox="0 0 330 72" preserveAspectRatio="none">
-        <rect width="330" height="72" fill="#dfe8ee"/>
-        <rect y="54" width="330" height="18" fill="#5b84a8"/>
-        <polygon points="105,54 140,26 190,26 225,54" fill="#8a8a8a"/>
-        <rect x="138" y="18" width="54" height="10" fill="#6b6b6b"/>
-        <line x1="105" y1="40" x2="225" y2="40" stroke="#f6f0e2" stroke-width="2.4" stroke-dasharray="6,4"/>
-        <rect x="14" y="26" width="30" height="28" fill="#46557e"/><rect x="48" y="36" width="24" height="18" fill="#3c4767"/>
-        <rect x="258" y="28" width="28" height="26" fill="#46557e"/><rect x="290" y="38" width="22" height="16" fill="#3c4767"/>
-        <circle cx="29" cy="36" r="2.2" fill="#e8c96a"/><circle cx="60" cy="44" r="2.2" fill="#e8c96a"/><circle cx="272" cy="38" r="2.2" fill="#e8c96a"/>
-        <line x1="46" y1="2" x2="92" y2="24" stroke="#b3232a" stroke-width="3.2"/><polygon points="94,25 84,24 89,16" fill="#b3232a"/>
-        <line x1="238" y1="2" x2="278" y2="22" stroke="#b3232a" stroke-width="3.2"/><polygon points="280,23 270,22 275,14" fill="#b3232a"/>
-        <line x1="165" y1="54" x2="165" y2="70" stroke="#f6f0e2" stroke-width="2.4" stroke-dasharray="3,2"/>
+      <div class="num">1</div><div class="banner">EXECUTED 19:17 UTC</div>
+      <svg class="scene" viewBox="0 0 330 104" preserveAspectRatio="none">
+        <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3a5c"/><stop offset=".62" stop-color="#8a5f6e"/><stop offset="1" stop-color="#e8a13c"/></linearGradient></defs>
+        <rect width="330" height="104" fill="url(#dusk)"/>
+        <circle cx="292" cy="66" r="13" fill="#f3c96a" opacity=".85"/>
+        <rect y="78" width="330" height="26" fill="#3a3a3a"/>
+        <polygon points="128,104 162,78 176,78 196,104" fill="#5c5c5c"/>
+        <line x1="163" y1="80" x2="167" y2="102" stroke="#f6f0e2" stroke-width="2" stroke-dasharray="4,3"/>
+        <rect x="96" y="34" width="14" height="46" fill="#e8e0c8"/><rect x="220" y="34" width="14" height="46" fill="#e8e0c8"/>
+        <rect x="90" y="26" width="150" height="12" fill="#14213d"/>
+        <text x="165" y="35.5" font-size="8.5" fill="#f6f0e2" font-weight="bold" text-anchor="middle" letter-spacing="2">FORT HOOD · TEXAS</text>
+        <rect x="110" y="46" width="110" height="4" fill="#8a8a8a"/>
+        <line x1="122" y1="50" x2="122" y2="78" stroke="#8a8a8a" stroke-width="2"/><line x1="140" y1="50" x2="140" y2="78" stroke="#8a8a8a" stroke-width="2"/><line x1="158" y1="50" x2="158" y2="78" stroke="#8a8a8a" stroke-width="2"/><line x1="176" y1="50" x2="176" y2="78" stroke="#8a8a8a" stroke-width="2"/><line x1="194" y1="50" x2="194" y2="78" stroke="#8a8a8a" stroke-width="2"/><line x1="210" y1="50" x2="210" y2="78" stroke="#8a8a8a" stroke-width="2"/>
+        <rect x="14" y="52" width="34" height="26" fill="#1d2742"/><rect x="52" y="60" width="26" height="18" fill="#24304f"/>
+        <circle cx="24" cy="60" r="2" fill="#e8c96a"/><circle cx="38" cy="66" r="2" fill="#e8c96a"/><circle cx="64" cy="66" r="2" fill="#e8c96a"/>
+        <rect x="262" y="54" width="30" height="24" fill="#1d2742"/><circle cx="272" cy="62" r="2" fill="#e8c96a"/><circle cx="284" cy="68" r="2" fill="#e8c96a"/>
+        <line x1="56" y1="14" x2="56" y2="78" stroke="#d8cfae" stroke-width="2.4"/>
+        <rect x="56" y="14" width="30" height="17" fill="#b3232a"/><rect x="56" y="19" width="30" height="3" fill="#f6f0e2"/><rect x="56" y="25" width="30" height="3" fill="#f6f0e2"/><rect x="56" y="14" width="13" height="9" fill="#14213d"/>
+        <circle cx="86" cy="46" r="11" fill="#f6f0e2" stroke="#14213d" stroke-width="2"/>
+        <line x1="86" y1="46" x2="80.5" y2="50.5" stroke="#14213d" stroke-width="2.2"/><line x1="86" y1="46" x2="92.5" y2="41.5" stroke="#b3232a" stroke-width="2.2"/>
+        <text x="86" y="66" font-size="8" fill="#f6f0e2" font-weight="bold" text-anchor="middle">19:17</text>
       </svg>
-      <div class="kicker">UKRAINE</div>
+      <div class="kicker">UNITED STATES · JUSTICE</div>
+      <h2>Fort Hood shooter executed by firing squad</h2>
+      <div class="sum">Nidal Hasan pronounced dead 19:17 UTC. Supreme Court denied the final stay about 10 minutes before. First U.S. military execution since 1961; 55 victims and family witnessed. Firing squad: 14 volunteer soldiers, 4 live rounds.</div>
+      <div class="why"><b>WHY IT MATTERS</b> First firing-squad execution since 1945 ends a 65-year pause.</div>
+      <div class="meta"><span class="src">U.S. ARMY · AP</span><span class="chip">REPORTED</span></div>
+    </div>
+
+    <div class="hero">
+      <div class="num">2</div><div class="banner">AT LEAST 12 KILLED</div>
+      <svg class="scene" viewBox="0 0 330 104" preserveAspectRatio="none">
+        <defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b84a8"/><stop offset="1" stop-color="#dfe8ee"/></linearGradient></defs>
+        <rect width="330" height="104" fill="url(#dawn)"/>
+        <rect y="72" width="330" height="32" fill="#4a6a8a"/>
+        <path d="M0,82 Q30,78 60,82 T120,82 T180,82 T240,82 T300,82 T360,82" fill="none" stroke="#9fc4d8" stroke-width="2"/>
+        <path d="M0,92 Q30,88 60,92 T120,92 T180,92 T240,92 T300,92 T360,92" fill="none" stroke="#7fa8c4" stroke-width="2"/>
+        <polygon points="120,74 148,34 190,34 214,74" fill="#8a8a8a"/>
+        <rect x="146" y="26" width="46" height="10" fill="#6b6b6b"/>
+        <rect x="152" y="44" width="8" height="26" fill="#5c5c5c"/><rect x="166" y="44" width="8" height="26" fill="#5c5c5c"/><rect x="180" y="44" width="8" height="26" fill="#5c5c5c"/>
+        <line x1="120" y1="52" x2="214" y2="52" stroke="#f6f0e2" stroke-width="2.4" stroke-dasharray="6,4"/>
+        <line x1="128" y1="70" x2="142" y2="70" stroke="#b3232a" stroke-width="3"/><line x1="192" y1="70" x2="206" y2="70" stroke="#b3232a" stroke-width="3"/>
+        <rect x="10" y="34" width="26" height="40" fill="#46557e"/><rect x="40" y="44" width="20" height="30" fill="#3c4767"/><rect x="64" y="52" width="16" height="22" fill="#46557e"/>
+        <circle cx="20" cy="46" r="2.2" fill="#e8c96a"/><circle cx="30" cy="56" r="2.2" fill="#e8c96a"/><circle cx="50" cy="54" r="2.2" fill="#e8c96a"/>
+        <rect x="252" y="38" width="24" height="36" fill="#46557e"/><rect x="280" y="48" width="18" height="26" fill="#3c4767"/><rect x="302" y="56" width="16" height="18" fill="#46557e"/>
+        <circle cx="262" cy="50" r="2.2" fill="#e8c96a"/><circle cx="288" cy="58" r="2.2" fill="#e8c96a"/>
+        <line x1="228" y1="74" x2="240" y2="30" stroke="#222" stroke-width="2"/><line x1="232" y1="40" x2="248" y2="40" stroke="#222" stroke-width="1.6"/>
+        <polygon points="222,26 246,20 222,16" fill="#e8a13c"/><polygon points="228,24 240,21 228,19" fill="#b3232a"/>
+        <circle cx="234" cy="22" r="6" fill="#8a8a8a" opacity=".55"/><circle cx="242" cy="16" r="4.5" fill="#8a8a8a" opacity=".4"/>
+        <line x1="30" y1="2" x2="74" y2="26" stroke="#b3232a" stroke-width="3"/><polygon points="76,27 66,26 71,18" fill="#b3232a"/>
+        <line x1="290" y1="2" x2="262" y2="22" stroke="#b3232a" stroke-width="3"/><polygon points="260,23 270,22 265,14" fill="#b3232a"/>
+        <line x1="150" y1="2" x2="168" y2="20" stroke="#b3232a" stroke-width="3"/><polygon points="170,21 160,20 165,12" fill="#b3232a"/>
+      </svg>
+      <div class="kicker">UKRAINE · WAR</div>
       <h2>Russian barrage kills at least 12; Kaniv dam road shut</h2>
-      <div class="sum">123 drones + 25 cruise (all cruise downed) + ballistics Fri night–Sat. Kyiv 2 dead, 17 wounded; Zaporizhzhia 4 + Balabyne 2 (FAB-3000); Merefa 2, Rivne 1, Izium 1. Kaniv HPP targeted, R-09 dam road closed; dam damage unverified.</div>
-      <div class="why"><b>WHY IT MATTERS:</b> toll tripled Saturday as rescue dug rubble; sole dam crossing cut.</div>
-      <div class="meta"><span class="src">REUTERS · UPDATED 14:54 UTC SAT</span><span class="chip">CONFIRMED</span></div>
+      <div class="sum">123 drones + 25 cruise (Zelensky claim), ballistics. Zaporizhzhia 4, Balabyne 2, Rivne 1, Izium 1, Kyiv/Kharkiv. Kaniv: 16 missiles, fire out, road shut, no breach reported.</div>
+      <div class="why"><b>WHY IT MATTERS</b> Toll tripled Saturday; road is Kaniv's only Dnipro crossing.</div>
+      <div class="meta"><span class="src">REUTERS 14:54 UTC</span><span class="chip">REPORTED</span></div>
     </div>
 
     <div class="hero">
-      <div class="num">2</div>
-      <svg class="scene" viewBox="0 0 330 72" preserveAspectRatio="none">
-        <rect width="330" height="72" fill="#f3e3c2"/>
-        <polygon points="0,72 70,18 120,46 175,10 235,44 285,22 330,50 330,72" fill="#b98d5e"/>
-        <polygon points="0,72 55,34 105,54 165,26 225,56 330,38 330,72" fill="#8a5f38"/>
-        <rect x="140" y="52" width="34" height="12" fill="#5b4326"/>
-        <rect x="180" y="56" width="24" height="9" fill="#6e5230"/>
-        <rect x="150" y="40" width="4" height="14" fill="#3a2c18"/>
-        <polygon points="150,40 164,44 150,48" fill="#b3232a"/>
-        <circle cx="300" cy="14" r="8" fill="#e8a13c"/>
+      <div class="num">3</div><div class="banner">SIEGE OVER · 8 KILLED</div>
+      <svg class="scene" viewBox="0 0 330 104" preserveAspectRatio="none">
+        <defs><linearGradient id="desert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e3c2"/><stop offset="1" stop-color="#e8c96a"/></linearGradient></defs>
+        <rect width="330" height="104" fill="url(#desert)"/>
+        <circle cx="296" cy="18" r="10" fill="#e8a13c"/>
+        <polygon points="0,66 52,24 96,52 140,16 196,50 240,26 330,58 330,104 0,104" fill="#b98d5e"/>
+        <polygon points="140,16 152,26 132,28" fill="#f6f0e2"/><polygon points="52,24 60,32 44,34" fill="#f6f0e2"/>
+        <polygon points="0,104 70,62 140,84 220,60 330,82 330,104" fill="#8a5f38"/>
+        <polygon points="0,104 90,80 200,94 330,80 330,104" fill="#6e4a26"/>
+        <rect x="118" y="76" width="30" height="12" fill="#e8e0c8"/><rect x="152" y="79" width="24" height="10" fill="#d8cfae"/><rect x="180" y="76" width="28" height="12" fill="#e8e0c8"/>
+        <rect x="128" y="80" width="5" height="8" fill="#5b4326"/><rect x="190" y="80" width="5" height="8" fill="#5b4326"/>
+        <polygon points="86,88 94,66 102,88" fill="none" stroke="#3a2c18" stroke-width="2.4"/><line x1="94" y1="66" x2="94" y2="88" stroke="#3a2c18" stroke-width="1.6"/>
+        <rect x="222" y="84" width="26" height="8" fill="#3a2c18"/><rect x="228" y="78" width="12" height="7" fill="#5b4326"/>
+        <ellipse cx="252" cy="26" rx="17" ry="6" fill="#2e3a5c"/>
+        <line x1="235" y1="20" x2="269" y2="20" stroke="#2e3a5c" stroke-width="2.2"/>
+        <polygon points="269,26 282,23 269,30" fill="#2e3a5c"/>
+        <line x1="245" y1="32" x2="245" y2="36" stroke="#2e3a5c" stroke-width="1.6"/><line x1="259" y1="32" x2="259" y2="36" stroke="#2e3a5c" stroke-width="1.6"/>
+        <circle cx="30" cy="88" r="2.6" fill="#3a2c18"/><circle cx="44" cy="90" r="2.6" fill="#3a2c18"/><circle cx="58" cy="88" r="2.6" fill="#3a2c18"/>
       </svg>
-      <div class="kicker">PAKISTAN</div>
-      <h2>Five dead at Reko Diq mine; two dozen hostages still held</h2>
-      <div class="sum">Bugti Sat: 5 dead (4 civilians + 1 security), 14 wounded, 3 attackers dead, 950+ secured incl. foreigners; about two dozen held, operation continues Sat evening. At least 2 Australians among hostages (DFAT); BLF claimed attack.</div>
-      <div class="why"><b>WHY IT MATTERS:</b> world's largest undeveloped copper-gold deposit; rescue unfinished.</div>
-      <div class="meta"><span class="src">BUGTI · REUTERS · AP</span><span class="chip">OFFICIAL</span></div>
-    </div>
-
-    <div class="hero">
-      <div class="num">3</div>
-      <svg class="scene" viewBox="0 0 330 72" preserveAspectRatio="none">
-        <rect width="330" height="72" fill="#f3e3c2"/>
-        <rect y="56" width="330" height="16" fill="#b98d5e"/>
-        <rect x="52" y="16" width="44" height="42" fill="#14213d"/><circle cx="74" cy="26" r="5" fill="#f6f0e2"/><rect x="52" y="16" width="44" height="6" fill="#46557e"/>
-        <rect x="108" y="16" width="44" height="42" fill="#b3232a"/><circle cx="130" cy="26" r="5" fill="#f6f0e2"/><rect x="108" y="16" width="44" height="6" fill="#8a1a20"/>
-        <rect x="164" y="16" width="44" height="42" fill="#2e6b3e"/><circle cx="186" cy="26" r="5" fill="#f6f0e2"/><rect x="164" y="16" width="44" height="6" fill="#1f4a2b"/>
-        <circle cx="86" cy="8" r="7" fill="#e8c96a"/><circle cx="86" cy="8" r="2.8" fill="#fff"/>
-        <circle cx="238" cy="34" r="5" fill="#14213d"/><rect x="234" y="39" width="8" height="17" fill="#14213d"/>
-        <circle cx="262" cy="34" r="5" fill="#14213d"/><rect x="258" y="39" width="8" height="17" fill="#46557e"/>
-        <circle cx="286" cy="34" r="5" fill="#14213d"/><rect x="282" y="39" width="8" height="17" fill="#b3232a"/>
-        <circle cx="308" cy="34" r="5" fill="#14213d"/><rect x="304" y="39" width="8" height="17" fill="#2e6b3e"/>
-        <text x="52" y="70" font-size="9" fill="#3a2c18" font-weight="bold">MARBLE + DRUM</text>
-      </svg>
-      <div class="kicker">GAMBIA</div>
-      <h2>Gambians vote by marble; Barrow seeks third term</h2>
-      <div class="sum">1,146,474 voters, 1,773 stations, 7 candidates, single round, no runoff. Long calm queues in Banjul (AFP); IEC deleted 14,334 duplicate registrations. Polls 08:00–17:00 GMT, manual count, result expected Sunday.</div>
-      <div class="why"><b>WHY IT MATTERS:</b> second vote since Jammeh ouster 2017; marble-and-drum system unique.</div>
-      <div class="meta"><span class="src">AFP · IEC</span><span class="chip">CONFIRMED</span></div>
+      <div class="kicker">PAKISTAN · BALOCHISTAN</div>
+      <h2>Reko Diq siege over: 8 hostages killed</h2>
+      <div class="sum">2 South Africans, 1 Australian and 5 Pakistanis killed by attackers; 1 soldier and all 7 attackers dead. 1,251 evacuated (AP); government says over 1,000 evacuated. Attack began late Friday; BLF claimed responsibility (CLAIM).</div>
+      <div class="why"><b>WHY IT MATTERS</b> Attack on a flagship copper-gold project tests Pakistan's investor security.</div>
+      <div class="meta"><span class="src">REUTERS 18:01 UTC</span><span class="chip">REPORTED</span></div>
     </div>
 
   </div>
 
-  <!-- TIMELINE -->
-  <div class="timeline">
-    <div class="ttitle">SATURDAY<br>UTC</div>
-    <div class="trow">
-      <div class="tcell"><div class="tt">00:29</div><div class="tl">Riyadh ballistic downed</div></div>
-      <div class="tcell"><div class="tt">08:00</div><div class="tl">Gambia polls open</div></div>
-      <div class="tcell"><div class="tt">12:30</div><div class="tl">Chelsea 3–0 Liverpool</div></div>
-      <div class="tcell"><div class="tt">13:05</div><div class="tl">BTC $41,400</div></div>
-      <div class="tcell"><div class="tt">14:00</div><div class="tl">Hadjar pole, Abu Dhabi</div></div>
-      <div class="tcell"><div class="tt">17:00</div><div class="tl">Gambia polls close</div></div>
-      <div class="tcell"><div class="tt">19:00</div><div class="tl">Fort Hood + Fortnite</div></div>
-      <div class="tcell"><div class="tt">19:48</div><div class="tl">Falcon window GO</div></div>
-    </div>
-  </div>
-
-  <!-- CARDS ROW 1: 4-8 -->
+  <!-- CARDS 4-8 -->
   <div class="cards">
 
     <div class="card">
-      <div class="num">4</div>
-      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
-        <rect width="200" height="34" fill="#2e3a5c"/>
-        <rect y="26" width="200" height="8" fill="#1d2742"/>
-        <rect x="30" y="6" width="3" height="22" fill="#d8cfae"/>
-        <rect x="33" y="6" width="26" height="13" fill="#b3232a"/><rect x="33" y="6" width="12" height="7" fill="#14213d"/>
-        <circle cx="140" cy="17" r="11" fill="#f6f0e2"/>
-        <line x1="140" y1="17" x2="140" y2="9" stroke="#14213d" stroke-width="2"/><line x1="140" y1="17" x2="147" y2="20" stroke="#14213d" stroke-width="2"/>
-        <text x="158" y="21" font-size="9" fill="#e8c96a" font-weight="bold">19:00</text>
+      <div class="num">4</div><div class="cbanner">COUNTING</div>
+      <svg class="scene" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <rect width="200" height="40" fill="#f3e3c2"/><rect y="32" width="200" height="8" fill="#b98d5e"/>
+        <rect x="30" y="12" width="24" height="22" fill="#14213d"/><circle cx="42" cy="18" r="3" fill="#f6f0e2"/>
+        <rect x="62" y="12" width="24" height="22" fill="#b3232a"/><circle cx="74" cy="18" r="3" fill="#f6f0e2"/>
+        <rect x="94" y="12" width="24" height="22" fill="#2e6b3e"/><circle cx="106" cy="18" r="3" fill="#f6f0e2"/>
+        <circle cx="66" cy="6" r="4" fill="#e8c96a"/><circle cx="66" cy="6" r="1.6" fill="#fff"/>
+        <circle cx="140" cy="20" r="4" fill="#14213d"/><rect x="136" y="24" width="8" height="10" fill="#14213d"/>
+        <circle cx="160" cy="20" r="4" fill="#14213d"/><rect x="156" y="24" width="8" height="10" fill="#b3232a"/>
+        <circle cx="180" cy="20" r="4" fill="#14213d"/><rect x="176" y="24" width="8" height="10" fill="#2e6b3e"/>
       </svg>
-      <div class="kicker">USA</div>
-      <h3>Firing squad set for 19:00 UTC; last bid rejected Saturday</h3>
-      <div class="sum">Hasan killed 13 in 2009; stay denied Fri, bid rejected Sat. First US military execution since 1961; first firing squad since 1945.</div>
-      <div class="meta"><span class="src">AP</span><span class="chips"><span class="chip today">TODAY 19:00 UTC</span></span></div>
+      <div class="kicker">THE GAMBIA · ELECTION</div>
+      <h3>Polls closed; marble counting under way</h3>
+      <div class="sum">Closed 17:00 GMT. Preliminary results from 21:00 GMT, official Sunday. Barrow seeks a third term.</div>
+      <div class="meta"><span class="src">AP · REUTERS · AL JAZEERA</span><span class="chip">REPORTED</span></div>
     </div>
 
     <div class="card">
-      <div class="num">5</div>
-      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
-        <rect width="200" height="34" fill="#fbf7ec"/>
-        <line x1="6" y1="10" x2="194" y2="10" stroke="#14213d" stroke-width="1" stroke-dasharray="5,3"/>
-        <polyline points="8,6 50,9 90,8 125,15 155,22 180,29 192,31" fill="none" stroke="#b3232a" stroke-width="2.6"/>
-        <polygon points="192,31 182,28 186,22" fill="#b3232a"/>
-        <text x="22" y="29" font-size="10" fill="#b3232a" font-weight="bold">$41,400</text>
+      <div class="num">5</div><div class="cbanner">−12.75%</div>
+      <svg class="scene" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <rect width="200" height="40" fill="#14213d"/>
+        <polyline points="6,8 40,12 75,10 105,18 135,24 160,30 176,34" fill="none" stroke="#b3232a" stroke-width="3"/>
+        <polygon points="178,35 167,32 171,25" fill="#b3232a"/>
+        <circle cx="176" cy="14" r="11" fill="#e8a13c"/><text x="176" y="19" font-size="12" font-weight="bold" fill="#14213d" text-anchor="middle">₿</text>
+        <text x="14" y="34" font-size="10" fill="#f6f0e2" font-weight="bold">$42,905</text>
       </svg>
-      <div class="kicker">MARKETS</div>
-      <h3>Bitcoin crashes to $41,400; fear gauge at 2</h3>
-      <div class="sum">Reuters 13:05 GMT: $41,399.77, −13.8% in its window; low $40,833. CoinGlass 09:37 UTC: ~$3.92B liquidated/24h. CoinMarketCap Fear &amp; Greed 2/100 (06:40 UTC).</div>
-      <div class="meta"><span class="src">REUTERS · MARKET DATA</span><span class="chips"><span class="chip">DATA</span></span></div>
+      <div class="kicker">MARKETS · CRYPTO</div>
+      <h3>Bitcoin at $42,905 after $40,833 low</h3>
+      <div class="sum">$42,905 at 19:43 UTC, −12.75%. Liquidations ~$4.4B/24h. Fear gauge: CMC 2, alt.me 9.</div>
+      <div class="meta"><span class="src">FINNHUB · COINGLASS</span><span class="chip data">DATA</span></div>
     </div>
 
     <div class="card">
-      <div class="num">6</div>
-      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
-        <rect width="200" height="34" fill="#cfe0ec"/>
-        <rect y="26" width="200" height="8" fill="#5b84a8"/>
-        <polygon points="24,20 104,8 158,13 116,18 128,27 108,22 58,26 44,22" fill="#14213d"/>
-        <polygon points="104,8 120,1 128,11" fill="#14213d"/>
-        <circle cx="176" cy="8" r="5" fill="#e8a13c"/>
-        <line x1="20" y1="12" x2="38" y2="16" stroke="#8a97b8" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <div class="num">6</div><div class="cbanner">TARGET 21:00 UTC</div>
+      <svg class="scene" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <rect width="200" height="40" fill="#2e3a5c"/>
+        <rect y="32" width="200" height="8" fill="#1d2742"/>
+        <polygon points="92,32 97,8 103,8 108,32" fill="#f6f0e2"/>
+        <polygon points="97,8 100,2 103,8" fill="#b3232a"/>
+        <rect x="84" y="18" width="6" height="14" fill="#8a97b8"/><rect x="110" y="18" width="6" height="14" fill="#8a97b8"/>
+        <rect x="140" y="26" width="44" height="6" fill="#46557e"/><text x="162" y="24" font-size="6.5" fill="#d8cfae" text-anchor="middle">OCISLY</text>
+        <circle cx="30" cy="10" r="1.6" fill="#f6f0e2"/><circle cx="58" cy="6" r="1.3" fill="#f6f0e2"/><circle cx="150" cy="8" r="1.5" fill="#f6f0e2"/>
       </svg>
-      <div class="kicker">IRAN</div>
-      <h3>Iran says friendly fire downed US F-16</h3>
-      <div class="sum">Jet fell Fri off Oman; pilot rescued, good shape. Iran Sat: another US F-16 downed it by mistake. Mehr retracts Iran shoot-down claim; CENTCOM silent on cause.</div>
-      <div class="meta"><span class="src">REUTERS · SAT CLAIM</span><span class="chips"><span class="chip claim">CLAIM</span><span class="chip date">FRI CRASH</span></span></div>
+      <div class="kicker">SPACE · NROL-132</div>
+      <h3>Falcon 9 retargeted to 21:00 UTC</h3>
+      <div class="sum">Was 19:48 UTC. Booster B1088's 21st flight; droneship landing planned. Not yet launched.</div>
+      <div class="meta"><span class="src">SPACEX · SPACEFLIGHT NOW</span><span class="chip today">TODAY 21:00</span></div>
     </div>
 
     <div class="card">
-      <div class="num">7</div>
-      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
-        <rect width="200" height="34" fill="#9fc4d8"/>
-        <rect y="24" width="200" height="10" fill="#4a6a8a"/>
-        <polygon points="30,24 170,24 158,30 42,30" fill="#5c3a2a"/>
-        <rect x="46" y="16" width="90" height="8" fill="#8a5f38"/>
-        <rect x="140" y="10" width="16" height="14" fill="#e8e0c8"/>
-        <polygon points="80,16 86,6 92,16" fill="#e8a13c"/><polygon points="84,16 88,10 91,16" fill="#b3232a"/>
+      <div class="num">7</div><div class="cbanner">12 CAMPS FLOODED</div>
+      <svg class="scene" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <rect width="200" height="40" fill="#9fb4c4"/>
+        <polygon points="14,34 34,16 54,34" fill="#e8e0c8"/><polygon points="60,34 80,18 100,34" fill="#ddd2b8"/>
+        <polygon points="106,34 126,16 146,34" fill="#e8e0c8"/><polygon points="152,34 172,18 192,34" fill="#ddd2b8"/>
+        <line x1="24" y1="2" x2="19" y2="11" stroke="#4a6a8a" stroke-width="1.6"/><line x1="70" y1="2" x2="65" y2="11" stroke="#4a6a8a" stroke-width="1.6"/>
+        <line x1="116" y1="2" x2="111" y2="11" stroke="#4a6a8a" stroke-width="1.6"/><line x1="162" y1="2" x2="157" y2="11" stroke="#4a6a8a" stroke-width="1.6"/>
+        <rect y="34" width="200" height="6" fill="#6a8296"/>
       </svg>
-      <div class="kicker">UAE</div>
-      <h3>Tanker hit off Fujairah; 33 crew safe</h3>
-      <div class="sum">UKMTO Sat 04:56 UTC: Desh Viraat 18nm east, fire put out, 33 Indian crew safe. Fri tanker 9nm engine fire reclassified as attack. IRGC mine claim unverified.</div>
-      <div class="meta"><span class="src">UKMTO</span><span class="chips"><span class="chip">OFFICIAL</span></span></div>
+      <div class="kicker">GAZA · WEATHER</div>
+      <h3>Third wave floods Gaza tent camps</h3>
+      <div class="sum">GMO claim: 11,130 tents damaged. 12 camps flooded, 4,000+ hit. WHO: 570 meningitis cases.</div>
+      <div class="meta"><span class="src">GMO · WHO</span><span class="chips"><span class="chip claim">CLAIM</span><span class="chip">REPORTED</span></span></div>
     </div>
 
     <div class="card">
-      <div class="num">8</div>
-      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
-        <rect width="200" height="34" fill="#3a3a3a"/>
-        <path d="M30,34 L30,16 Q100,-6 170,16 L170,34 L148,34 L148,18 Q100,6 52,18 L52,34 Z" fill="#8a8a8a"/>
-        <polygon points="88,30 96,16 104,30" fill="#e8a13c"/><polygon points="93,30 98,21 102,30" fill="#b3232a"/>
-        <rect x="116" y="24" width="22" height="7" fill="#5c5c5c"/>
-        <rect y="31" width="200" height="3" fill="#222"/>
+      <div class="num">8</div><div class="cbanner">IRAN'S CLAIM</div>
+      <svg class="scene" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <rect width="200" height="40" fill="#cfe0ec"/>
+        <rect y="32" width="200" height="8" fill="#5b84a8"/>
+        <polygon points="26,24 104,10 158,15 116,20 128,30 108,25 58,29 44,25" fill="#14213d"/>
+        <polygon points="104,10 120,2 128,13" fill="#14213d"/>
+        <circle cx="178" cy="9" r="5" fill="#e8a13c"/>
+        <line x1="18" y1="14" x2="38" y2="18" stroke="#8a97b8" stroke-width="1.5" stroke-dasharray="3,2"/>
       </svg>
-      <div class="kicker">CHINA</div>
-      <h3>26 die in Fujian tunnel fire</h3>
-      <div class="sum">Fri 23:50 local truck fire, Jikeng tunnel (2.4km). Toll confirmed Sat: 26 (22 at scene + 4 in hospital). Driver detained; State Council probe.</div>
-      <div class="meta"><span class="src">XINHUA</span><span class="chips"><span class="chip">OFFICIAL</span><span class="chip date">FRI FIRE</span></span></div>
+      <div class="kicker">IRAN · U.S. · HORMUZ</div>
+      <h3>Iran claims friendly fire downed F-16</h3>
+      <div class="sum">Iran claimed Saturday a U.S. F-16 shot it down by mistake; jet fell Friday, pilot rescued. U.S. investigating.</div>
+      <div class="meta"><span class="src">REUTERS</span><span class="chips"><span class="chip claim">CLAIM</span><span class="chip date">JET FELL FRI</span></span></div>
     </div>
 
   </div>
 
-  <!-- CARDS ROW 2: 9-13 -->
+  <!-- CARDS 9-13 -->
   <div class="cards">
 
     <div class="card">
-      <div class="num">9</div>
-      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
-        <rect width="200" height="34" fill="#9fb4c4"/>
-        <polygon points="16,30 34,14 52,30" fill="#e8e0c8"/><polygon points="58,30 76,16 94,30" fill="#ddd2b8"/>
-        <polygon points="100,30 118,14 136,30" fill="#e8e0c8"/><polygon points="142,30 160,16 178,30" fill="#ddd2b8"/>
-        <line x1="20" y1="2" x2="16" y2="10" stroke="#4a6a8a" stroke-width="1.4"/><line x1="60" y1="2" x2="56" y2="10" stroke="#4a6a8a" stroke-width="1.4"/>
-        <line x1="100" y1="2" x2="96" y2="10" stroke="#4a6a8a" stroke-width="1.4"/><line x1="140" y1="2" x2="136" y2="10" stroke="#4a6a8a" stroke-width="1.4"/>
-        <line x1="180" y1="2" x2="176" y2="10" stroke="#4a6a8a" stroke-width="1.4"/>
-        <rect y="30" width="200" height="4" fill="#6a8296"/>
+      <div class="num">9</div><div class="cbanner">33 CREW SAFE</div>
+      <svg class="scene" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <rect width="200" height="40" fill="#9fc4d8"/>
+        <rect y="30" width="200" height="10" fill="#4a6a8a"/>
+        <polygon points="28,30 172,30 160,37 40,37" fill="#5c3a2a"/>
+        <rect x="44" y="20" width="92" height="10" fill="#8a5f38"/>
+        <rect x="140" y="12" width="18" height="18" fill="#e8e0c8"/>
+        <polygon points="80,20 87,8 94,20" fill="#e8a13c"/><polygon points="84,20 89,13 93,20" fill="#b3232a"/>
       </svg>
-      <div class="kicker">GAZA</div>
-      <h3>Storms flood 12 Gaza camps; 4,000+ hit</h3>
-      <div class="sum">Gaza media office Sat: 12 camps flooded overnight, 4,000+ affected. WHO: 570 meningitis cases since mid-Oct, 3 deaths.</div>
-      <div class="meta"><span class="src">GMO · WHO / AL JAZEERA</span><span class="chips"><span class="chip">REPORTED</span></span></div>
+      <div class="kicker">UAE · SHIPPING</div>
+      <h3>Tanker Desh Viraat hit off Fujairah</h3>
+      <div class="sum">Projectile at 04:56 UTC. Fire out, all 33 Indian crew safe, no environmental impact.</div>
+      <div class="meta"><span class="src">UKMTO</span><span class="chip official">OFFICIAL</span></div>
     </div>
 
     <div class="card">
-      <div class="num">10</div>
-      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
-        <rect width="200" height="34" fill="#e8dcc0"/>
-        <rect y="28" width="200" height="6" fill="#b98d5e"/>
-        <rect x="30" y="18" width="18" height="10" fill="#8a5f38"/><polygon points="27,18 39,11 51,18" fill="#5b4326"/>
-        <rect x="86" y="18" width="18" height="10" fill="#8a5f38"/><polygon points="83,18 95,11 107,18" fill="#5b4326"/>
-        <rect x="142" y="18" width="18" height="10" fill="#3a2c18"/><polygon points="139,18 151,11 163,18" fill="#222"/>
-        <circle cx="95" cy="8" r="3" fill="#8a8a8a"/><circle cx="100" cy="5" r="2.2" fill="#8a8a8a"/>
-        <polygon points="151,18 155,10 159,18" fill="#b3232a"/>
+      <div class="num">10</div><div class="cbanner">TOLL 26</div>
+      <svg class="scene" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <rect width="200" height="40" fill="#3a3a3a"/>
+        <path d="M28,40 L28,18 Q100,-4 172,18 L172,40 L150,40 L150,20 Q100,8 50,20 L50,40 Z" fill="#8a8a8a"/>
+        <polygon points="86,36 95,18 104,36" fill="#e8a13c"/><polygon points="92,36 98,25 103,36" fill="#b3232a"/>
+        <rect x="118" y="28" width="24" height="8" fill="#5c5c5c"/>
+        <rect y="37" width="200" height="3" fill="#222"/>
       </svg>
-      <div class="kicker">NIGERIA</div>
-      <h3>At least 30 killed in Plateau raids</h3>
-      <div class="sum">Thu–Fri Barkin Ladi raids. Reuters floor: at least 30 dead; state confirms deaths, no figure. BYM claims 62 + 1,000+ homes burnt; police confirm 5 (reported).</div>
-      <div class="meta"><span class="src">REUTERS</span><span class="chips"><span class="chip">REPORTED</span><span class="chip claim">CLAIM</span></span></div>
+      <div class="kicker">CHINA · FUJIAN</div>
+      <h3>Fujian tunnel fire toll confirmed at 26</h3>
+      <div class="sum">22 died at the scene, 4 later in hospital. Fire began Friday 23:50 local in Jikeng Tunnel.</div>
+      <div class="meta"><span class="src">XINHUA</span><span class="chips"><span class="chip official">OFFICIAL</span><span class="chip date">FRI FIRE</span></span></div>
     </div>
 
     <div class="card">
-      <div class="num">11</div>
-      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
-        <rect width="200" height="34" fill="#f3e3c2"/>
-        <rect x="40" y="10" width="120" height="4" fill="#14213d"/>
-        <rect x="48" y="14" width="6" height="14" fill="#8a97b8"/><rect x="68" y="14" width="6" height="14" fill="#8a97b8"/><rect x="88" y="14" width="6" height="14" fill="#8a97b8"/><rect x="108" y="14" width="6" height="14" fill="#8a97b8"/><rect x="128" y="14" width="6" height="14" fill="#8a97b8"/><rect x="146" y="14" width="6" height="14" fill="#8a97b8"/>
-        <rect x="36" y="28" width="128" height="3" fill="#14213d"/>
-        <polygon points="92,10 100,2 108,10" fill="#b3232a"/>
+      <div class="num">11</div><div class="cbanner">TOLLS CONFLICT</div>
+      <svg class="scene" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <rect width="200" height="40" fill="#e8dcc0"/>
+        <rect y="33" width="200" height="7" fill="#b98d5e"/>
+        <rect x="28" y="21" width="20" height="12" fill="#8a5f38"/><polygon points="25,21 38,13 51,21" fill="#5b4326"/>
+        <rect x="84" y="21" width="20" height="12" fill="#8a5f38"/><polygon points="81,21 94,13 107,21" fill="#5b4326"/>
+        <rect x="140" y="21" width="20" height="12" fill="#3a2c18"/><polygon points="137,21 150,13 163,21" fill="#222"/>
+        <circle cx="94" cy="9" r="3.4" fill="#8a8a8a"/><circle cx="100" cy="5" r="2.4" fill="#8a8a8a"/>
+        <polygon points="150,21 154,12 158,21" fill="#b3232a"/>
       </svg>
-      <div class="kicker">QATAR</div>
-      <h3>MI6: Russia 1.6m casualties, 50,000 a month</h3>
-      <div class="sum">Metreweli at Doha Forum Sat warns of catastrophic AI risk, calls for crisis hotline. Guterres condemns collective punishment in Gaza; receives Doha Forum Award.</div>
-      <div class="meta"><span class="src">REUTERS · AP</span><span class="chips"><span class="chip claim">CLAIM</span></span></div>
+      <div class="kicker">NIGERIA · PLATEAU</div>
+      <h3>Plateau toll: group says 62, Reuters 30+</h3>
+      <div class="sum">BYM claims 62 dead (58 + 4). Reuters: at least 30. State government gives no toll.</div>
+      <div class="meta"><span class="src">BYM · REUTERS</span><span class="chips"><span class="chip claim">CLAIM</span><span class="chip">REPORTED</span></span></div>
     </div>
 
     <div class="card">
-      <div class="num">12</div>
-      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
-        <rect width="200" height="34" fill="#e8e0c8"/>
-        <rect x="86" y="16" width="28" height="15" fill="#5b4326"/>
-        <line x1="100" y1="16" x2="112" y2="6" stroke="#222" stroke-width="2"/><circle cx="114" cy="5" r="3" fill="#222"/>
-        <path d="M124,8 Q132,14 124,20" fill="none" stroke="#b3232a" stroke-width="1.6"/>
-        <path d="M132,5 Q144,14 132,23" fill="none" stroke="#b3232a" stroke-width="1.6"/>
-        <circle cx="100" cy="11" r="5" fill="#c8a878"/>
-        <rect y="31" width="200" height="3" fill="#b98d5e"/>
+      <div class="num">12</div><div class="cbanner">JOINT APPEARANCE</div>
+      <svg class="scene" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <rect width="200" height="40" fill="#f3e3c2"/>
+        <rect x="128" y="14" width="32" height="22" fill="#e8e0c8"/>
+        <polygon points="124,14 144,5 164,14" fill="#8a5f38"/>
+        <rect x="142" y="0" width="3" height="7" fill="#8a5f38"/><rect x="139" y="2" width="9" height="2" fill="#8a5f38"/>
+        <rect x="140" y="25" width="9" height="11" fill="#5b4326"/>
+        <circle cx="34" cy="26" r="4" fill="#14213d"/><rect x="30" y="30" width="8" height="8" fill="#b3232a"/>
+        <circle cx="56" cy="26" r="4" fill="#14213d"/><rect x="52" y="30" width="8" height="8" fill="#14213d"/>
+        <circle cx="78" cy="26" r="4" fill="#14213d"/><rect x="74" y="30" width="8" height="8" fill="#2e6b3e"/>
+        <rect y="37" width="200" height="3" fill="#b98d5e"/>
       </svg>
-      <div class="kicker">LEBANON</div>
-      <h3>Qassem vows protest campaign over council referral</h3>
-      <div class="sum">Sat TV speech: sit-ins, demonstrations, "all available forms". Army: 13 arrested Thu night, 5 soldiers wounded.</div>
-      <div class="meta"><span class="src">REUTERS</span><span class="chips"><span class="chip">CONFIRMED</span></span></div>
+      <div class="kicker">VENEZUELA · POLITICS</div>
+      <h3>Machado and González together at Coromoto</h3>
+      <div class="sum">Both attended Saturday Mass. Rival chants; bishop calls for free elections.</div>
+      <div class="meta"><span class="src">AP</span><span class="chip">REPORTED</span></div>
     </div>
 
     <div class="card">
-      <div class="num">13</div>
-      <svg class="scene" viewBox="0 0 200 34" preserveAspectRatio="none">
-        <rect width="200" height="34" fill="#f3e3c2"/>
-        <rect x="130" y="12" width="30" height="19" fill="#e8e0c8"/>
-        <polygon points="126,12 145,4 164,12" fill="#8a5f38"/>
-        <rect x="143" y="0" width="3" height="6" fill="#8a5f38"/><rect x="140" y="2" width="9" height="2" fill="#8a5f38"/>
-        <rect x="141" y="21" width="8" height="10" fill="#5b4326"/>
-        <polygon points="0,34 90,24 120,24 70,34" fill="#5c5c5c"/>
-        <rect x="30" y="24" width="16" height="6" fill="#14213d"/><rect x="54" y="23" width="16" height="6" fill="#b3232a"/>
-        <circle cx="104" cy="22" r="2.4" fill="#8a8a8a"/>
+      <div class="num">13</div><div class="cbanner">CHAPTER 7 ENDS</div>
+      <svg class="scene" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <rect width="200" height="40" fill="#14213d"/>
+        <polygon points="60,40 100,10 140,40" fill="#5b4a8a" opacity=".8"/>
+        <circle cx="100" cy="16" r="6" fill="#e8c96a"/>
+        <rect x="94" y="22" width="12" height="12" fill="#e8a13c"/>
+        <rect x="20" y="34" width="160" height="3" fill="#e8c96a"/>
+        <circle cx="34" cy="30" r="3" fill="#f6f0e2"/><circle cx="166" cy="30" r="3" fill="#f6f0e2"/>
+        <text x="100" y="9" font-size="7" fill="#f6f0e2" font-weight="bold" text-anchor="middle">OUT OF TIME · 19:00 UTC</text>
       </svg>
-      <div class="kicker">VENEZUELA</div>
-      <h3>Machado caravan attacked en route to Coromoto</h3>
-      <div class="sum">Caravan stoned at Sabana Alta toll; press cars damaged, no injuries (SNTP). Machado at Coromoto Sat; joint Gonzalez appearance unconfirmed by evening.</div>
-      <div class="meta"><span class="src">SNTP · REUTERS</span><span class="chips"><span class="chip">REPORTED</span></span></div>
+      <div class="kicker">GAMES · FORTNITE</div>
+      <h3>Drake is Captain X as Chapter 7 closes</h3>
+      <div class="sum">"Out of Time" finale at 19:00 UTC. Attendees get a gold outfit. Infinite Season 1 follows.</div>
+      <div class="meta"><span class="src">EPIC · NOTEBOOKCHECK</span><span class="chip">REPORTED</span></div>
     </div>
 
   </div>
@@ -426,98 +406,70 @@
   <div class="mapbriefs">
     <div class="mapbox">
       <div class="mtitle">WHERE IT HAPPENED — PINS 1–13</div>
-      <svg viewBox="0 0 318 168">
-        <rect width="318" height="168" fill="#eef3f6"/>
-        <!-- North America -->
-        <path d="M18,38 L40,22 L78,16 L96,26 L92,44 L78,58 L66,52 L58,66 L44,74 L38,62 L26,56 Z" fill="#b9c4a8"/>
-        <!-- South America -->
-        <path d="M62,86 L80,80 L90,92 L84,116 L74,134 L66,120 L60,100 Z" fill="#b9c4a8"/>
-        <!-- Europe -->
-        <path d="M140,30 L160,22 L176,28 L172,42 L158,48 L146,44 Z" fill="#b9c4a8"/>
-        <!-- Africa -->
-        <path d="M146,56 L168,52 L182,62 L178,88 L166,104 L154,88 L146,70 Z" fill="#b9c4a8"/>
-        <!-- Asia -->
-        <path d="M178,26 L230,16 L272,24 L282,40 L262,52 L246,66 L232,58 L214,64 L200,54 L186,44 Z" fill="#b9c4a8"/>
-        <!-- SE Asia / Indonesia -->
-        <path d="M238,78 L258,74 L272,82 L264,92 L246,90 Z" fill="#b9c4a8"/>
-        <!-- Australia -->
-        <path d="M258,104 L282,100 L292,112 L284,126 L264,124 L256,114 Z" fill="#b9c4a8"/>
-        <!-- pins: cx,cy,label -->
-        <g font-size="7.5" font-weight="bold" fill="#fff" text-anchor="middle">
-          <circle cx="176" cy="32" r="6.5" fill="#b3232a"/><text x="176" y="35">1</text>
-          <circle cx="218" cy="64" r="6.5" fill="#b3232a"/><text x="218" y="67">2</text>
-          <circle cx="148" cy="64" r="6.5" fill="#b3232a"/><text x="148" y="67">3</text>
-          <circle cx="52" cy="52" r="6.5" fill="#14213d"/><text x="52" y="55">4</text>
-          <circle cx="112" cy="60" r="6.5" fill="#14213d"/><text x="112" y="63">5</text>
-          <circle cx="222" cy="48" r="6.5" fill="#14213d"/><text x="222" y="51">6</text>
-          <circle cx="208" cy="60" r="6.5" fill="#14213d"/><text x="208" y="63">7</text>
-          <circle cx="258" cy="50" r="6.5" fill="#14213d"/><text x="258" y="53">8</text>
-          <circle cx="180" cy="56" r="6.5" fill="#14213d"/><text x="180" y="59">9</text>
-          <circle cx="158" cy="74" r="6.5" fill="#14213d"/><text x="158" y="77">10</text>
-          <circle cx="196" cy="48" r="6.5" fill="#14213d"/><text x="196" y="51">11</text>
-          <circle cx="188" cy="40" r="6.5" fill="#14213d"/><text x="188" y="43">12</text>
-          <circle cx="74" cy="84" r="6.5" fill="#14213d"/><text x="74" y="87">13</text>
+      <svg viewBox="0 0 304 150">
+        <rect width="304" height="150" fill="#dfe8ee"/>
+        <path d="M8,36 L20,16 L44,9 L68,10 L84,17 L88,25 L80,29 L82,36 L76,39 L74,47 L68,50 L70,57 L64,57 L60,52 L52,54 L48,62 L40,65 L35,55 L26,50 L14,45 Z" fill="#a8b894" stroke="#7a8a62" stroke-width="1"/>
+        <path d="M54,70 L68,64 L80,70 L84,80 L78,94 L70,112 L64,122 L58,108 L54,90 L50,78 Z" fill="#a8b894" stroke="#7a8a62" stroke-width="1"/>
+        <path d="M124,32 L130,22 L138,20 L142,12 L152,10 L160,14 L166,20 L162,27 L168,30 L162,36 L156,38 L152,34 L148,40 L142,38 L136,40 L130,36 Z" fill="#a8b894" stroke="#7a8a62" stroke-width="1"/>
+        <path d="M148,40 L152,45 L156,52 L152,54 L147,47 Z" fill="#a8b894" stroke="#7a8a62" stroke-width="1"/>
+        <path d="M130,48 L146,42 L160,44 L168,52 L172,60 L166,74 L158,90 L148,97 L140,84 L134,66 L130,56 Z" fill="#a8b894" stroke="#7a8a62" stroke-width="1"/>
+        <path d="M166,84 L170,82 L172,90 L168,96 L165,90 Z" fill="#a8b894" stroke="#7a8a62" stroke-width="1"/>
+        <path d="M166,24 L192,12 L226,9 L256,12 L276,20 L284,28 L274,36 L262,37 L256,44 L248,46 L244,56 L238,64 L234,56 L226,58 L220,66 L214,60 L208,64 L202,56 L196,60 L190,54 L182,58 L176,52 L170,44 L166,34 Z" fill="#a8b894" stroke="#7a8a62" stroke-width="1"/>
+        <path d="M224,74 L238,70 L252,72 L260,78 L252,84 L236,84 L226,80 Z" fill="#a8b894" stroke="#7a8a62" stroke-width="1"/>
+        <path d="M248,98 L254,90 L266,87 L274,91 L280,87 L284,94 L282,104 L272,111 L260,110 L251,104 Z" fill="#a8b894" stroke="#7a8a62" stroke-width="1"/>
+        <circle cx="276" cy="116" r="2.5" fill="#a8b894" stroke="#7a8a62" stroke-width="1"/>
+        <g font-size="7" font-weight="bold" fill="#fff" text-anchor="middle">
+          <circle cx="52" cy="51" r="6" fill="#b3232a"/><text x="52" y="54">1</text>
+          <circle cx="164" cy="28" r="6" fill="#b3232a"/><text x="164" y="31">2</text>
+          <circle cx="212" cy="48" r="6" fill="#b3232a"/><text x="212" y="51">3</text>
+          <circle cx="130" cy="58" r="6" fill="#14213d"/><text x="130" y="61">4</text>
+          <circle cx="104" cy="44" r="6" fill="#14213d"/><text x="104" y="47">5</text>
+          <circle cx="33" cy="47" r="6" fill="#14213d"/><text x="33" y="50">6</text>
+          <circle cx="169" cy="43" r="6" fill="#14213d"/><text x="169" y="46">7</text>
+          <circle cx="186" cy="48" r="6" fill="#14213d"/><text x="186" y="51">8</text>
+          <circle cx="197" cy="61" r="6" fill="#14213d"/><text x="197" y="64">9</text>
+          <circle cx="256" cy="44" r="6" fill="#14213d"/><text x="256" y="47">10</text>
+          <circle cx="144" cy="70" r="6" fill="#14213d"/><text x="144" y="73">11</text>
+          <circle cx="62" cy="76" r="6" fill="#14213d"/><text x="62" y="79">12</text>
+          <circle cx="74" cy="43" r="6" fill="#14213d"/><text x="74" y="46">13</text>
         </g>
-        <text x="8" y="160" font-size="8" fill="#555">5 = global markets · schematic map</text>
       </svg>
-      <div style="font-size:8.6px;line-height:1.35;color:#333;border-top:1px solid #ddd2b8;padding-top:3px;">
-        <b>1</b> Ukraine · <b>2</b> Pakistan · <b>3</b> Gambia · <b>4</b> Fort Hood · <b>5</b> Markets · <b>6</b> Off Oman · <b>7</b> Fujairah · <b>8</b> Fujian · <b>9</b> Gaza · <b>10</b> Nigeria · <b>11</b> Doha · <b>12</b> Lebanon · <b>13</b> Venezuela
-      </div>
+      <div class="mfoot"><b>1</b> Fort Hood · <b>2</b> Ukraine · <b>3</b> Reko Diq · <b>4</b> Gambia · <b>5</b> Markets (global) · <b>6</b> Vandenberg · <b>7</b> Gaza · <b>8</b> Hormuz · <b>9</b> Fujairah · <b>10</b> Fujian · <b>11</b> Nigeria · <b>12</b> Venezuela · <b>13</b> Fortnite (global)</div>
     </div>
 
     <div class="briefs">
-      <div class="btitle">THE BRIEFS — 14 TO 36</div>
+      <div class="btitle"><span>ALSO ON SATURDAY 5 DECEMBER</span><span>14 MORE · ALL SOURCED</span></div>
       <div class="bcols">
         <div class="bcol">
-          <div class="brief"><span class="bn">14</span> <span class="bk">SPACE</span> Falcon 9 NROL-132 GO; window 19:48–22:48 UTC, booster B1088 21st flight. <span class="blab">TODAY</span></div>
-          <div class="brief"><span class="bn">15</span> <span class="bk">GAMES</span> Fortnite "Out of Time" 19:00 UTC, doors 18:20; Drake as Captain X. <span class="blab">TODAY</span></div>
-          <div class="brief"><span class="bn">16</span> <span class="bk">INDONESIA</span> Papua: Hercules repatriation Sat Wamena→Malang; toll 64, 69 wounded, 11,111 displaced (police Fri). <span class="blab">OFFICIAL</span></div>
-          <div class="brief"><span class="bn">17</span> <span class="bk">YEMEN</span> Coalition downs ballistic toward Riyadh Sat; Farasan pier hit, limited damage, no injuries. <span class="blab">COALITION CLAIM · REUTERS</span></div>
-          <div class="brief"><span class="bn">18</span> <span class="bk">INDIA</span> SpiceJet suspends scheduled flights 5–10 Dec from Sat; charters run. <span class="blab">CONFIRMED</span></div>
-          <div class="brief"><span class="bn">19</span> <span class="bk">FOOTBALL</span> Chelsea 3–0 Liverpool: Caicedo 17, Emegha 82, Estevao 87; Barcola red. <span class="blab">CONFIRMED</span></div>
-          <div class="brief"><span class="bn">20</span> <span class="bk">F1</span> Hadjar maiden pole 1:23.956, Abu Dhabi; Antonelli P2. <span class="blab">OFFICIAL</span></div>
-          <div class="brief"><span class="bn">21</span> <span class="bk">CRICKET</span> WBBL: Sixers beat Scorchers by 1 wicket; Gardner 40 + 3/15, third title. <span class="blab">CONFIRMED</span></div>
+          <div class="brief"><span class="bn">14</span> <span class="bk">Doha:</span> MI6 warns of catastrophic AI risk; claims 1.6m Russian casualties. <span class="blab">REUTERS · CLAIM</span></div>
+          <div class="brief"><span class="bn">15</span> <span class="bk">Beirut:</span> Qassem vows sit-ins, protests over council referral. <span class="blab">REUTERS · REPORTED</span></div>
+          <div class="brief"><span class="bn">16</span> <span class="bk">India:</span> SpiceJet halts scheduled flights 5–10 Dec. <span class="blab">CONFIRMED · ANNOUNCED FRI</span></div>
+          <div class="brief"><span class="bn">17</span> <span class="bk">Papua:</span> Wamena cleanup; banks, flights resume; police toll 64 combined (4 Dec). <span class="blab">REPORTED · POLICE</span></div>
+          <div class="brief"><span class="bn">18</span> <span class="bk">Football:</span> Chelsea beat Liverpool 3–0. <span class="blab">CONFIRMED</span></div>
+          <div class="brief"><span class="bn">19</span> <span class="bk">Football:</span> Man Utd beat Coventry 3–1, first win since 30 Aug. <span class="blab">CONFIRMED</span></div>
+          <div class="brief"><span class="bn">20</span> <span class="bk">F1:</span> Hadjar maiden pole, Abu Dhabi, 1:23.956. <span class="blab">REPORTED</span></div>
         </div>
         <div class="bcol">
-          <div class="brief"><span class="bn">22</span> <span class="bk">GOLF</span> Niemann leads Australian Open by 4 at 13-under after R3. <span class="blab">CONFIRMED</span></div>
-          <div class="brief"><span class="bn">23</span> <span class="bk">SNOOKER</span> Trump 3–3 Chang, semi live 15:43 UTC; Wu v Zhang 19:00 GMT. <span class="blab">TODAY</span></div>
-          <div class="brief"><span class="bn">24</span> <span class="bk">AUSTRALIA</span> Sydney: Penrith 35.7°C at 15:00, city ~27°C, fire danger High. <span class="blab">OFFICIAL · BoM</span></div>
-          <div class="brief"><span class="bn">25</span> <span class="bk">CHESS</span> Rest day Sat; Sindarov leads Gukesh 5.5–3.5; Game 10 Sun. <span class="blab">OFFICIAL · FIDE</span></div>
-          <div class="brief"><span class="bn">26</span> <span class="bk">MERCOSUR</span> Joint declaration Sat voices concern at EU trade measures; Milei takes presidency. <span class="blab">CONFIRMED</span></div>
-          <div class="brief"><span class="bn">27</span> <span class="bk">SYRIA</span> Sharaa at Doha: awaits new Israeli govt for security deal; demands withdrawal + 1974 pact. <span class="blab">CONFIRMED · AFP</span></div>
-          <div class="brief"><span class="bn">28</span> <span class="bk">GLOBAL</span> Hanukkah first full day Sat; World Soil Day + Volunteer Day Sat. <span class="blab">CONFIRMED</span></div>
-          <div class="brief"><span class="bn">29</span> <span class="bk">PACIFIC</span> El Niño peak window: Pacific +3.6°C, strongest since 1950 (WMO Thu). <span class="blab">OFFICIAL · THU</span></div>
-        </div>
-        <div class="bcol">
-          <div class="brief"><span class="bn">30</span> <span class="bk">SPORT</span> Japan beat Colombia 2–1, U-17 World Cup last 16, Fri. <span class="blab">CONFIRMED · FRI</span></div>
-          <div class="brief"><span class="bn">31</span> <span class="bk">CRICKET</span> South Africa 357/8 beat Bangladesh by 123 runs Fri, series 2–0. <span class="blab">CONFIRMED · FRI</span></div>
-          <div class="brief"><span class="bn">32</span> <span class="bk">EUROPE</span> Lagarde picked to chair World Economic Forum Fri. <span class="blab">OFFICIAL · FRI</span></div>
-          <div class="brief"><span class="bn">33</span> <span class="bk">EUROPE</span> Russia summons UK/French envoys Fri over alleged call transcript; London/Paris deny. <span class="blab">CONFIRMED · FRI</span></div>
-          <div class="brief"><span class="bn">34</span> <span class="bk">EUROPE</span> Girl dies in Channel crossing attempt Fri; Tuam remains total 130 (Fri). <span class="blab">CONFIRMED · FRI</span></div>
-          <div class="brief"><span class="bn">35</span> <span class="bk">CHESS</span> US regulators sue FIDE president Turlov Fri (alleged securities fraud). <span class="blab">REPORTED · FRI</span></div>
-          <div class="brief"><span class="bn">36</span> <span class="bk">UKRAINE</span> Power cuts across 6 regions Sat; Kaniv dam damage unverified. <span class="blab">REPORTED</span></div>
+          <div class="brief"><span class="bn">21</span> <span class="bk">Cricket:</span> Sixers win WBBL final by 1 wicket, 3rd title. <span class="blab">REPORTED</span></div>
+          <div class="brief"><span class="bn">22</span> <span class="bk">Snooker:</span> Trump beats Chang 6–4; Wu–Zhang live. <span class="blab">REPORTED · LIVE</span></div>
+          <div class="brief"><span class="bn">23</span> <span class="bk">Sydney:</span> Sat max ~27°C after Fri 40.3°C peak. <span class="blab">BoM · REPORTED</span></div>
+          <div class="brief"><span class="bn">24</span> <span class="bk">Yemen:</span> Coalition says Riyadh ballistic downed. <span class="blab">CLAIM</span></div>
+          <div class="brief"><span class="bn">25</span> <span class="bk">Mercosur:</span> Joint declaration issued Saturday. <span class="blab">CONFIRMED</span></div>
+          <div class="brief"><span class="bn">26</span> <span class="bk">Chess:</span> Rest day; Sindarov leads Gukesh 5.5–3.5. <span class="blab">FIDE · REPORTED</span></div>
+          <div class="brief"><span class="bn">27</span> <span class="bk">Global:</span> Hanukkah first full day; World Soil Day. <span class="blab">CONFIRMED</span></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- DATE CHECK -->
   <div class="datecheck">
-    <div class="dtitle">DATE CHECK — NOT SATURDAY (seen elsewhere with the wrong date)</div>
-    <div class="dcols">
-      <div class="dcol">
-        <b>Sydney 40°C Saturday</b> — BoM obs 26.2 city / 35.7 Penrith 15:00; 41.7 was Fri · <b>Kyiv 8 dead</b> — Reuters Sat at least 12 with split; 25 dead was 2–3 Dec · <b>BTC $49k</b> — stale, Reuters $41,400 Sat · <b>Reko 1,225 rescued 99%</b> — single anonymous claim vs Bugti 950+ · <b>Gaza 22,500 tents</b> — Thu window, Sat is 12 camps
-      </div>
-      <div class="dcol">
-        <b>US jobs −6,000</b> — Fri BLS · <b>UN $2.8bn appeal</b> — 2 Dec · <b>Houthi cruise Riyadh</b> — Thu (4 wounded); Sat was ballistic · <b>Sarov blast</b> — reported Fri, no Saturday incident verified · <b>Chess Game 10</b> — Sun
-      </div>
-    </div>
+    <div class="dtitle">DATE CHECK — WHAT CHANGED ON SATURDAY (older versions elsewhere are stale)</div>
+    <div class="dtext"><b>Fort Hood</b> "set for execution" → executed 19:17 UTC Sat · <b>Reko Diq</b> "hostages still held" → over 18:01 UTC, 8 killed · <b>Ukraine</b> "4/8 dead" → Reuters at least 12 Sat · <b>Sydney 40°C</b> → Fri 4 Dec; Sat ~27°C · <b>BTC $49k</b> → Sat low $40,833 · <b>U.S. jobs −6,000</b> → Fri 4 Dec · <b>Fujian fire</b> → Fri night, toll confirmed Sat · <b>SpiceJet</b> → announced Fri, halt from Sat</div>
   </div>
 
-  <!-- FOOTER -->
   <div class="footer">
-    <b>CONFIRMED</b> 2+ outlets · <b>OFFICIAL</b> agency/court/data · <b>CLAIM</b> one side, unverified · <b>REPORTED</b> single wire/media · <b>DATA</b> market/agency data · <b>TODAY</b> scheduled Saturday<br>
-    Every story happened or was first reported on Saturday 5 December 2026 (any time zone) unless date-chipped. Scenes are editorial illustrations, not photographs.
+    <b>CONFIRMED</b> 2+ outlets · <b>REPORTED</b> wire/official reporting · <b>OFFICIAL</b> agency/court · <b>CLAIM</b> one side, unverified · <b>DATA</b> market data · <b>TODAY</b> due later Sat<br>
+    Every story Sat 5 Dec 2026 unless date-chipped. Scenes are editorial illustrations.
   </div>
 
 </div>
