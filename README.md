@@ -1,4 +1,4 @@
-# Saturday 5 December 2026: 27 sourced stories, 11 regions, with a date check — Fort Hood execution carried out
+# Saturday 5 December 2026: 29 sourced stories, 12 regions, with a date check — Falcon 9 lifts off, Zaporizhzhia power returns
 
 [![make.fun](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205)
 [![rank](https://make.fun/badge/news-image-20261205/casg7322-ui/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205)
@@ -7,15 +7,19 @@
 Entry for the make.fun bounty [news-image-20261205](https://make.fun/bounty/news-image-20261205):
 Saturday 5 December 2026's world news summed up in one 1024×1024 image.
 
-The front page carries 27 stories across 11 regions: three hero stories
+The front page carries 29 stories across 12 regions: three hero stories
 (the Fort Hood shooter executed by firing squad, pronounced dead 19:17 UTC;
-a Russian barrage killing at least 12 in Ukraine with the Kaniv dam road
-shut; and the Reko Diq siege over with 8 hostages killed), ten numbered
-cards, and fourteen briefs. Every story carries a source and a label chip
-(CONFIRMED / OFFICIAL / CLAIM / REPORTED / DATA / TODAY), stories from Friday
-or Thursday carry honest date chips, and a DATE CHECK strip names stories
-seen elsewhere with the wrong date. A numbers strip, a UTC timeline, and a
-world map with pins 1–13 complete the page. Scenes are editorial
+a Russian barrage killing at least 12 in Ukraine as Zaporizhzhia's external
+power was restored and the Kaniv dam road reopened; and the Reko Diq siege
+over with 8 hostages killed and Barrick suspending operations), ten numbered
+cards (including the Falcon 9 NROL-132 liftoff at 21:00 UTC with booster
+landing, Gambia's marble count with no official IEC figures by 21:44 GMT,
+Bitcoin at $43,783 after a $40,833 low, and China water-cannoning a
+Philippine flagship twice), and sixteen briefs. Every story carries a source
+and a label chip (CONFIRMED / OFFICIAL / CLAIM / REPORTED / DATA / LIVE),
+stories from Friday carry honest date chips, and a DATE CHECK strip names
+stories seen elsewhere with the wrong date. A numbers strip, a UTC timeline,
+and a world map with pins 1–13 complete the page. Scenes are editorial
 illustrations, not photographs.
 
 ## How to run
