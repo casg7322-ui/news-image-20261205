@@ -1,4 +1,4 @@
-# Saturday 5 December 2026: 29 sourced stories, 12 regions, with a date check — Falcon 9 lifts off, Zaporizhzhia power returns
+# Saturday 5 December 2026: 42 sourced stories, 12 regions, with a date check — Ukraine toll 12, Gambia counts marbles
 
 [![make.fun](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205)
 [![rank](https://make.fun/badge/news-image-20261205/casg7322-ui/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205)
@@ -7,20 +7,20 @@
 Entry for the make.fun bounty [news-image-20261205](https://make.fun/bounty/news-image-20261205):
 Saturday 5 December 2026's world news summed up in one 1024×1024 image.
 
-The front page carries 29 stories across 12 regions: three hero stories
-(the Fort Hood shooter executed by firing squad, pronounced dead 19:17 UTC;
-a Russian barrage killing at least 12 in Ukraine as Zaporizhzhia's external
-power was restored and the Kaniv dam road reopened; and the Reko Diq siege
-over with 8 hostages killed and Barrick suspending operations), ten numbered
-cards (including the Falcon 9 NROL-132 liftoff at 21:00 UTC with booster
-landing, Gambia's marble count with no official IEC figures by 21:44 GMT,
-Bitcoin at $43,783 after a $40,833 low, and China water-cannoning a
-Philippine flagship twice), and sixteen briefs. Every story carries a source
-and a label chip (CONFIRMED / OFFICIAL / CLAIM / REPORTED / DATA / LIVE),
-stories from Friday carry honest date chips, and a DATE CHECK strip names
-stories seen elsewhere with the wrong date. A numbers strip, a UTC timeline,
-and a world map with pins 1–13 complete the page. Scenes are editorial
-illustrations, not photographs.
+The front page carries 42 stories across 12 regions: three hero stories
+(a Russian barrage killing at least 12 in Ukraine as Zaporizhzhia's external
+power was restored and the Kaniv dam road reopened; Gambia voting by marble
+with counting under way and no official IEC figures yet; and the Fort Hood
+shooter executed by firing squad, pronounced dead 19:17 UTC), ten numbered
+cards (including the Reko Diq siege over with 8 hostages killed and 1,251
+rescued, Bitcoin crashing to a $40,833 low, the Falcon 9 NROL-132 liftoff at
+21:00 UTC with booster landing, and China water-cannoning a Philippine
+flagship twice), and twenty-nine one-line briefs. Every story carries a
+source and a label chip (CONFIRMED / OFFICIAL / CLAIM / REPORTED / DATA),
+stories from Friday carry honest date chips, and a two-layer DATE CHECK strip
+names stories left out as not 5 December plus outcomes updated on Saturday.
+A numbers strip, a UTC timeline, and a world map with pins 1–13 complete the
+page. Scenes are editorial illustrations, not photographs.
 
 ## How to run
 
